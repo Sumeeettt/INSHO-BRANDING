@@ -1,0 +1,152 @@
+---
+import { aboutIdea, aboutProblem, aboutSections, moodboardImage } from '../../data/about';
+
+const label = (id: string) => {
+  const i = aboutSections.findIndex((s) => s.id === id);
+  return aboutSections[i].label;
+};
+---
+<section class="about-story" aria-label="The problem, and why Insho exists">
+  <div class="media">
+    <img
+      class="board"
+      style={`--ratio: ${moodboardImage.width / moodboardImage.height}`}
+      src={moodboardImage.src}
+      srcset={moodboardImage.srcset}
+      sizes={`calc((100vh - 15rem) * ${(moodboardImage.width / moodboardImage.height).toFixed(3)})`}
+      width={moodboardImage.width}
+      height={moodboardImage.height}
+      alt={moodboardImage.alt}
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+
+  <span class="thread" aria-hidden="true"></span>
+
+  <article class="beat" id="problem" aria-labelledby="about-problem-title">
+    <p class="eyebrow">{label('problem')}</p>
+    <h2 id="about-problem-title">{aboutProblem.title}</h2>
+    <p class="text">{aboutProblem.text}</p>
+    <p class="close">{aboutProblem.close}</p>
+  </article>
+
+  <article class="beat" id="why" aria-labelledby="about-idea-title">
+    <p class="eyebrow">{label('why')}</p>
+    <h2 id="about-idea-title">{aboutIdea.title}</h2>
+    <p class="text">{aboutIdea.text}</p>
+    <p class="close">{aboutIdea.close}</p>
+    <ul class="roles" aria-label="Who works from the same picture">
+      {aboutIdea.roles.map((role) => <li>{role}</li>)}
+    </ul>
+  </article>
+</section>
+
+<style>
+  .about-story {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(3.5rem, 5vw, 5rem) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    row-gap: var(--space-5);
+    padding-block: var(--space-5);
+  }
+  .media {
+    grid-column: 1; grid-row: 1 / 3;
+    align-self: center;
+    display: flex; justify-content: center;
+    padding-left: var(--gutter);
+  }
+  .board {
+    width: min(100%, calc(var(--about-image-height) * var(--ratio)));
+    height: auto;
+  }
+
+  .thread {
+    grid-column: 2; grid-row: 1 / 3;
+    justify-self: center;
+    width: 1px;
+    background: var(--color-thread);
+  }
+
+  .beat {
+    grid-column: 3;
+    display: flex; flex-direction: column; gap: var(--space-3);
+    max-width: calc(var(--measure) + var(--gutter));
+    padding-right: var(--gutter);
+  }
+  .beat > * { margin: 0; }
+  .eyebrow {
+    display: flex; align-items: center; gap: var(--space-2);
+    font-size: 0.75rem; letter-spacing: var(--tracking-caps); text-transform: uppercase;
+    color: var(--color-text-faint);
+  }
+  .eyebrow::before { content: ''; width: 2.5rem; height: 1px; background: var(--color-script-blue); }
+  h2 {
+    font-weight: 300;
+    font-size: clamp(1.5rem, 2.3vw, 2.4rem);
+    line-height: 1.3;
+    letter-spacing: var(--tracking-title);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .text {
+    font-size: clamp(1rem, 1.15vw, 1.2rem); line-height: 1.7;
+    color: var(--color-text-soft);
+  }
+  .close {
+    padding-top: var(--space-2);
+    border-top: 1px solid rgb(var(--color-deep-rgb) / 0.12);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.4vw, 1.4rem); line-height: 1.5;
+  }
+  .roles {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0;
+    padding: 0; list-style: none;
+    font-size: 0.9rem; color: var(--color-text-soft);
+  }
+  .roles li + li::before {
+    content: '';
+    display: inline-block;
+    width: 1.25rem; height: 1px;
+    margin: 0 0.6rem;
+    vertical-align: middle;
+    background: var(--color-script-blue);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const root = document.querySelector<HTMLElement>('.about-story');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) initStory(root);
+
+  function initStory(root: HTMLElement) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const board = root.querySelector<HTMLImageElement>('.board');
+    if (board) {
+      gsap.set(board, { y: 24, autoAlpha: 0 });
+      const ready = board.decode().catch(() => {});
+      ScrollTrigger.create({
+        trigger: board,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => ready.then(() => gsap.to(board, { y: 0, autoAlpha: 1, duration: 1, ease: 'power3.out' })),
+      });
+    }
+
+    root.querySelectorAll<HTMLElement>('.beat').forEach((beat) => {
+      gsap.from(beat.children, {
+        y: 16,
+        autoAlpha: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: beat, start: 'top 85%', once: true },
+      });
+    });
+  }
+</script>

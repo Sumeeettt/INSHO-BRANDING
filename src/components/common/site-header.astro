@@ -1,0 +1,82 @@
+---
+import { navItems } from '../../data/navigation';
+---
+<header class="site-header">
+  <a class="brand" href="/">Insho</a>
+  <nav class="dock" aria-label="Main">
+    {navItems.map((item) => <a class="dock-item" href={item.href}>{item.label}</a>)}
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) var(--gutter);
+    color: var(--color-white);
+    mix-blend-mode: difference;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .site-header.is-away { transform: translateY(-100%); }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .dock {
+    display: flex;
+    gap: clamp(1rem, 2.2vw, 2.25rem);
+  }
+  .dock-item {
+    transform: scale(var(--scale, 1));
+    transform-origin: top center;
+    transition: transform 0.18s var(--ease-out);
+  }
+  .dock-item:focus-visible {
+    --scale: 1.3;
+  }
+  @media (max-width: 48rem) {
+    .dock {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const dock = header?.querySelector<HTMLElement>('.dock');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const footer = document.querySelector('.site-footer');
+  if (header && footer) {
+    new IntersectionObserver(([entry]) => header.classList.toggle('is-away', entry.isIntersecting), {
+      rootMargin: '0px 0px -35% 0px',
+    }).observe(footer);
+  }
+
+  if (dock && !still && matchMedia('(hover: hover)').matches) {
+    const items = [...dock.querySelectorAll<HTMLElement>('.dock-item')];
+    const reach = 120;
+    const peak = 1.3;
+
+    dock.addEventListener('pointermove', (event) => {
+      const centres = items.map((item) => {
+        const box = item.getBoundingClientRect();
+        return box.left + box.width / 2;
+      });
+      items.forEach((item, i) => {
+        const near = Math.max(0, 1 - Math.abs(event.clientX - centres[i]) / reach);
+        item.style.setProperty('--scale', String(1 + (peak - 1) * near));
+      });
+    });
+    dock.addEventListener('pointerleave', () => {
+      items.forEach((item) => item.style.removeProperty('--scale'));
+    });
+  }
+</script>

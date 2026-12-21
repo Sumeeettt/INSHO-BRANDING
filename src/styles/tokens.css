@@ -1,0 +1,45 @@
+:root {
+  --color-navy: #000142;
+  --color-cyan: #84d4f0;
+  --color-pearl: #e6e8ec;
+  --color-iris-lilac: #c9c3f2;
+  --color-iris-cyan: #62bfe6;
+  --color-ink: #231f20;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-black-rgb: 0 0 0;
+  --color-mist: #f6f7fb;
+  --color-ice: #e6f0fb;
+  --color-deep: #000142;
+  --color-deep-rgb: 0 1 66;
+  --color-bg: var(--color-navy);
+  --color-fg: var(--color-white);
+  --color-accent: var(--color-cyan);
+  --font: 'Aptos', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-script: 'Pinyon Script', cursive;
+  --color-script-blue: #2e7be6;
+  --space-1: 0.5rem; --space-2: 1rem; --space-3: 2rem; --space-4: 4rem; --space-5: 8rem;
+  --radius: 0.5rem;
+  --gutter: clamp(1.5rem, 9vw, 10rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --tracking-caps: 0.16em;
+  --tracking-title: 0.08em;
+  --color-thread: rgb(var(--color-deep-rgb) / 0.22);
+  --color-text-soft: rgb(var(--color-deep-rgb) / 0.78);
+  --color-text-faint: rgb(var(--color-deep-rgb) / 0.55);
+  --measure: 34rem;
+  --about-story-top: clamp(5rem, 11vh, 7rem);
+  --about-image-height: calc(100svh - 15rem);
+  --portal-base: #f4f8fd;
+  --portal-blue: #d6e7fa;
+  --portal-ice: #eaf3fc;
+  --portal-lilac: #ece8fa;
+  --portal-warm: #fbf0e2;
+  --portal-glint: rgb(255 255 255 / 0.9);
+  --portal-edge: rgb(46 123 230 / 0.14);
+  --portal-turn: 48s;
+  --portal-drift: 14s;
+}

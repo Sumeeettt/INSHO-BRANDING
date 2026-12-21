@@ -1,0 +1,488 @@
+---
+import '@fontsource/anton/latin-400.css';
+import '@fontsource/anton/latin-ext-400.css';
+import {
+  footerTitle,
+  footerColumns,
+  footerWordmark,
+  footerWordmarkSplit,
+  footerCopyright,
+  footerFigure,
+} from '../../data/site-footer';
+
+const art = Object.keys(import.meta.glob('/public/images/home/footer/*-560.webp'));
+const hasFigure = art.includes(`/public${footerFigure.base}-560.webp`);
+
+const left = footerColumns.filter((c) => c.side === 'left');
+const right = footerColumns.filter((c) => c.side === 'right');
+const words = footerTitle.split(' ');
+---
+<footer class="site-footer" aria-labelledby="footer-title">
+  <div class="frame">
+    <div class="call">
+      <h2 id="footer-title" class="title">
+        {words.map((w, i) => <span class="word">{w}{i < words.length - 1 ? ' ' : ''}</span>)}
+      </h2>
+    </div>
+
+    <nav class="cols" aria-label="Footer">
+      {[left, right].filter((group) => group.length > 0).map((group) => (
+        <div class="group">
+          {group.map((col) => (
+            <div class="col">
+              {col.blocks.map((b) => (
+                <div class="block">
+                  <h3 class="col-title">{b.title}</h3>
+                  <ul>
+                    {b.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
+    </nav>
+
+    <canvas class="print" role="img" aria-label="inshō" data-word={footerWordmark} data-split={footerWordmarkSplit}></canvas>
+
+    <div class="figure" style={`--ratio: ${footerFigure.ratio}`}>
+      {hasFigure ? (
+        <img
+          src={`${footerFigure.base}-560.webp`}
+          srcset={`${footerFigure.base}-560.webp 560w, ${footerFigure.base}-1120.webp 1120w`}
+          sizes="(max-width: 900px) 60vw, 32vw"
+          alt={footerFigure.alt}
+          loading="lazy"
+          decoding="async"
+          width="560"
+          height={Math.round(560 / footerFigure.ratio)}
+        />
+      ) : (
+        <div class="placeholder" role="img" aria-label={footerFigure.alt}><span>Cut-out figure</span></div>
+      )}
+    </div>
+
+    <div class="bar">
+      <span>{footerCopyright}</span>
+      <button type="button" class="to-top">Back to top <span aria-hidden="true">↑</span></button>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    --u: min(calc(100vw / 1920), calc(100svh / 1080));
+    --ink: var(--color-black);
+    --ink-rgb: var(--color-black-rgb);
+    --paper: var(--color-white);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .frame {
+    position: relative;
+    height: calc(1080 * var(--u));
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .call {
+    position: absolute;
+    top: calc(104 * var(--u));
+    left: 50%;
+    translate: -50% 0;
+    display: grid;
+    justify-items: center;
+    gap: calc(30 * var(--u));
+    width: max-content;
+    z-index: 3;
+  }
+  .title {
+    font-weight: 400;
+    font-size: max(1.6rem, calc(64 * var(--u)));
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .word { display: inline-block; white-space: pre; }
+
+  .cols {
+    position: absolute;
+    inset: calc(276 * var(--u)) calc(56 * var(--u)) auto;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .group { display: flex; pointer-events: auto; }
+  .col { padding: 0 calc(80 * var(--u)); }
+  .col:first-child { padding-left: 0; }
+  .col:last-child { padding-right: 0; }
+  .col + .col { border-left: 1px solid rgb(var(--ink-rgb) / 0.18); }
+  .col-title {
+    margin-bottom: calc(22 * var(--u));
+    font-size: max(0.7rem, calc(15 * var(--u)));
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgb(var(--ink-rgb) / 0.55);
+    line-height: 1;
+  }
+  .col ul { list-style: none; padding: 0; }
+  .block + .block { margin-top: calc(34 * var(--u)); }
+  .col li { line-height: 1.75; }
+  .col a {
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+  }
+  .col a { font-size: max(0.85rem, calc(19 * var(--u))); letter-spacing: 0.03em; }
+  .col a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.1em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .col a:hover::after, .col a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+  .print {
+    position: absolute;
+    left: 0;
+    bottom: calc(66 * var(--u));
+    width: 100%;
+    height: calc(660 * var(--u));
+    max-width: none;
+    z-index: 1;
+    touch-action: pan-y;
+  }
+
+  .figure {
+    position: absolute;
+    left: 50%;
+    bottom: calc(62 * var(--u));
+    height: calc(640 * var(--u));
+    aspect-ratio: var(--ratio);
+    translate: -50% 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .figure img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+  .placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 1px dashed rgb(var(--ink-rgb) / 0.5);
+    border-radius: calc(12 * var(--u));
+    font-size: max(0.7rem, calc(15 * var(--u)));
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .bar {
+    position: absolute;
+    left: calc(56 * var(--u));
+    right: calc(56 * var(--u));
+    bottom: 0;
+    height: calc(66 * var(--u));
+    min-height: 44px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    font-size: max(0.7rem, calc(15 * var(--u)));
+    letter-spacing: 0.12em;
+    border-top: 1px solid rgb(var(--ink-rgb) / 0.16);
+    background: var(--paper);
+    z-index: 3;
+  }
+  .to-top {
+    justify-self: end;
+    background: none;
+    border: 0;
+    padding: 0.5em 0;
+    color: inherit;
+    cursor: pointer;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: inherit;
+  }
+  .to-top span { display: inline-block; margin-left: 0.4em; transition: translate 0.35s var(--ease-out); }
+  .to-top:hover span, .to-top:focus-visible span { translate: 0 -0.25em; }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { startSmoothScroll } from '../../lib/smooth-scroll';
+  import { getDeviceTier } from '../../lib/device-tier';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const root = document.querySelector<HTMLElement>('.site-footer');
+  if (root) initFooter(root);
+
+  function initFooter(root: HTMLElement) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const q = (s: string) => root.querySelectorAll<HTMLElement>(s);
+    const canvas = root.querySelector<HTMLCanvasElement>('.print')!;
+    const figure = root.querySelector<HTMLElement>('.figure')!;
+    const print = halftone(canvas, {
+      interactive: !reduced && getDeviceTier() !== 'low' && matchMedia('(pointer: fine)').matches,
+      figure,
+      ceiling: root.querySelector<HTMLElement>('.cols')!,
+    });
+
+    root.querySelector('.to-top')!.addEventListener('click', () => {
+      const lenis = startSmoothScroll();
+      if (lenis) lenis.scrollTo(0, { duration: 2.4 });
+      else window.scrollTo({ top: 0 });
+    });
+
+    if (reduced) {
+      print.setRise(1);
+      return;
+    }
+
+    const rise = { p: 0 };
+    const tl = gsap.timeline({
+      defaults: { ease: 'power3.out' },
+      scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom bottom', scrub: true },
+    });
+    tl
+      .from(q('.word'), { y: 24, autoAlpha: 0, duration: 0.25, stagger: 0.025 }, 0.08)
+      .from(q('.col-title'), { y: 16, autoAlpha: 0, duration: 0.2, stagger: 0.04 }, 0.24)
+      .from(q('.col li'), { y: 12, autoAlpha: 0, duration: 0.2, stagger: 0.012 }, 0.3)
+      .to(rise, { p: 1, duration: 0.45, ease: 'none', onUpdate: () => print.setRise(rise.p) }, 0.38)
+      .from(q('.bar'), { autoAlpha: 0, duration: 0.15 }, 0.85);
+
+    gsap.from(q('.figure > *'), {
+      yPercent: 8,
+      scale: 0.97,
+      autoAlpha: 0,
+      duration: 1.4,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: figure, start: 'top 96%', toggleActions: 'play none none reverse' },
+    });
+  }
+
+  function halftone(
+    canvas: HTMLCanvasElement,
+    { interactive, figure, ceiling }: { interactive: boolean; figure: HTMLElement; ceiling: HTMLElement },
+  ) {
+    const GAP = 6;
+    const DOT = 0.4;
+    const TRACK = 0.03;
+    const MARGIN = 24;
+    const TUCK = 0.12;
+    const MAX_TUCK = 0.6;
+    const HEADROOM = 28;
+    const CROP = 0.1;
+    const MAX_CROP = 0.3;
+    const PUSH = 90;
+    const INK = [46, 123, 230];
+    const WARM = [0, 1, 66];
+    const RING_MS = 900;
+
+    const ctx = canvas.getContext('2d')!;
+    const word = canvas.dataset.word ?? '';
+    const split = Number(canvas.dataset.split ?? 0);
+    const parts = [word.slice(0, split), word.slice(split)];
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let u = 1;
+    let dots = new Float32Array(0);
+    let count = 0;
+    let px = -1e5;
+    let py = -1e5;
+    let ring = { x: 0, y: 0, t: -1 };
+    let rise = 0;
+    let raf = 0;
+    let visible = false;
+    let ready = false;
+
+    function layout() {
+      const box = canvas.getBoundingClientRect();
+      w = Math.max(1, Math.round(box.width));
+      h = Math.max(1, Math.round(box.height));
+      u = w / 1920;
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const centre = w / 2;
+
+      const mask = document.createElement('canvas');
+      mask.width = w;
+      mask.height = h;
+      const m = mask.getContext('2d', { willReadFrequently: true })!;
+      m.font = '100px Anton';
+      const top = m.measureText(word).actualBoundingBoxAscent / 100;
+      const asc = m.measureText('h').actualBoundingBoxAscent / 100;
+      const glyphs = parts.map((t) => [...t].map((c) => ({ c, w: m.measureText(c).width / 100 })));
+      const first = m.measureText(word[0]);
+      const last = m.measureText(word[word.length - 1]);
+      const halfW = glyphs.map((g) => g.reduce((s, x) => s + x.w, 0) + (g.length - 1) * TRACK);
+      halfW[0] -= -first.actualBoundingBoxLeft / 100;
+      halfW[1] -= (last.width - last.actualBoundingBoxRight) / 100;
+      const inner = [glyphs[0][glyphs[0].length - 1].w, glyphs[1][0].w];
+      const room = centre - MARGIN * u - figure.offsetWidth / 2;
+
+      const short = halfW[0] <= halfW[1] ? 0 : 1;
+      const long = 1 - short;
+      const roof = Math.max(0, ceiling.getBoundingClientRect().bottom - box.top + HEADROOM * u);
+      const size = Math.min(
+        room / (halfW[short] - TUCK * inner[short]),
+        room / (halfW[long] - MAX_TUCK * inner[long]),
+        (h - roof) / (top - asc * MAX_CROP),
+      );
+      const reach = Math.min(room, (halfW[short] - TUCK * inner[short]) * size);
+      const tuck = [0, 1].map((i) =>
+        Math.min(MAX_TUCK * inner[i] * size, Math.max(TUCK * inner[i] * size, halfW[i] * size - reach)),
+      );
+      const track = TRACK * size;
+      const baseline = Math.max(h + asc * size * CROP, roof + top * size);
+
+      m.font = `${size}px Anton`;
+      m.fillStyle = '#000';
+      let x = centre - figure.offsetWidth / 2 + tuck[0] - glyphs[0].reduce((s, g) => s + g.w * size, 0) - (glyphs[0].length - 1) * track;
+      glyphs[0].forEach(({ c, w: cw }) => {
+        m.fillText(c, x, baseline);
+        x += cw * size + track;
+      });
+      x = centre + figure.offsetWidth / 2 - tuck[1];
+      glyphs[1].forEach(({ c, w: cw }) => {
+        m.fillText(c, x, baseline);
+        x += cw * size + track;
+      });
+      const img = m.getImageData(0, 0, w, h).data;
+
+      const gap = Math.max(3, GAP * u);
+      const cols = Math.ceil(w / gap);
+      const rows = Math.ceil(h / gap);
+      const r = gap * DOT;
+      const out: number[] = [];
+      for (let gy = 0; gy < rows; gy++) {
+        for (let gx = 0; gx < cols; gx++) {
+          let ink = 0;
+          for (let sy = 0; sy < 3; sy++) {
+            for (let sx = 0; sx < 3; sx++) {
+              const sxp = Math.min(w - 1, Math.floor(gx * gap + ((sx + 0.5) * gap) / 3));
+              const syp = Math.min(h - 1, Math.floor(gy * gap + ((sy + 0.5) * gap) / 3));
+              ink += img[(syp * w + sxp) * 4 + 3];
+            }
+          }
+          if (ink / (9 * 255) < 0.5) continue;
+          const hx = gx * gap + gap / 2;
+          const hy = gy * gap + gap / 2;
+          const fromEdge = Math.abs(hx - centre) / centre;
+          out.push(hx, hy, 0, 0, hx, hy, r, (1 - fromEdge) * 0.5);
+        }
+      }
+      dots = new Float32Array(out);
+      count = out.length / 8;
+      ready = true;
+    }
+
+    function draw(now: number) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const reach = interactive ? PUSH * u : 0;
+      const age = ring.t < 0 ? Infinity : now - ring.t;
+      const ringR = age * 0.9 * Math.max(u, 0.5);
+      let moving = false;
+      const warm: number[] = [];
+      ctx.fillStyle = `rgb(${INK})`;
+      ctx.beginPath();
+      for (let i = 0; i < count; i++) {
+        const j = i * 8;
+        let x = dots[j], y = dots[j + 1], vx = dots[j + 2], vy = dots[j + 3];
+        const hx = dots[j + 4], hy = dots[j + 5], r = dots[j + 6];
+        const t = Math.min(1, Math.max(0, (rise - dots[j + 7]) / 0.5));
+        const lift = (1 - t) * (1 - t) * (1 - t) * h;
+        if (lift >= h) continue;
+        if (interactive) {
+          if (age < RING_MS) {
+            const dx = hx - ring.x, dy = hy - ring.y;
+            const d = Math.hypot(dx, dy) + 0.001;
+            const band = 1 - Math.min(1, Math.abs(d - ringR) / 26);
+            if (band > 0) {
+              const f = band * 3.2 * (1 - age / RING_MS);
+              vx += (dx / d) * f;
+              vy += (dy / d) * f;
+            }
+          }
+          const dx = x - px, dy = y - py;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < reach * reach) {
+            const d = Math.sqrt(d2) + 0.001;
+            const f = (1 - d / reach) * 2.6;
+            vx += (dx / d) * f;
+            vy += (dy / d) * f;
+          }
+          vx = (vx + (hx - x) * 0.05) * 0.84;
+          vy = (vy + (hy - y) * 0.05) * 0.84;
+          x += vx;
+          y += vy;
+          if (Math.abs(vx) + Math.abs(vy) > 0.02 || Math.abs(x - hx) + Math.abs(y - hy) > 0.05) moving = true;
+          else { x = hx; y = hy; vx = 0; vy = 0; }
+          dots[j] = x; dots[j + 1] = y; dots[j + 2] = vx; dots[j + 3] = vy;
+        }
+        const k = Math.min(1, Math.hypot(x - hx, y - hy) / 28);
+        if (k > 0.02) { warm.push(x, y + lift, r, k); continue; }
+        ctx.moveTo(x + r, y + lift);
+        ctx.arc(x, y + lift, r, 0, 6.2832);
+      }
+      ctx.fill();
+      for (let i = 0; i < warm.length; i += 4) {
+        const k = warm[i + 3];
+        ctx.fillStyle = `rgb(${INK.map((c, n) => Math.round(c + (WARM[n] - c) * k))})`;
+        ctx.beginPath();
+        ctx.arc(warm[i], warm[i + 1], warm[i + 2], 0, 6.2832);
+        ctx.fill();
+      }
+      return moving || age < RING_MS;
+    }
+
+    function loop(now: number) {
+      raf = 0;
+      if (!visible || !ready) return;
+      if (draw(now)) raf = requestAnimationFrame(loop);
+    }
+    function wake() {
+      if (!raf && visible) raf = requestAnimationFrame(loop);
+    }
+
+    if (interactive) {
+      const local = (e: PointerEvent) => {
+        const b = canvas.getBoundingClientRect();
+        return [e.clientX - b.left, e.clientY - b.top];
+      };
+      canvas.addEventListener('pointermove', (e) => { [px, py] = local(e); wake(); });
+      canvas.addEventListener('pointerleave', () => { px = py = -1e5; wake(); });
+      canvas.addEventListener('pointerdown', (e) => {
+        const [x, y] = local(e);
+        ring = { x, y, t: performance.now() };
+        wake();
+      });
+    }
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) wake();
+    }).observe(canvas);
+    new ResizeObserver(() => document.fonts.load('100px Anton', word).then(() => { layout(); wake(); })).observe(canvas);
+
+    return {
+      setRise(p: number) {
+        rise = p * 1.5;
+        wake();
+      },
+    };
+  }
+</script>

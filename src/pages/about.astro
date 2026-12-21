@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import AboutOpening from '../components/about/about-opening.astro';
+import AboutMoodboardStory from '../components/about/about-moodboard-story.astro';
+import AboutPrinciples from '../components/about/about-principles.astro';
+import AboutClose from '../components/about/about-close.astro';
+import { aboutMeta } from '../data/about';
+---
+<BaseLayout title={aboutMeta.title} description={aboutMeta.description}>
+  <div class="about-page">
+    <AboutOpening />
+    <AboutMoodboardStory />
+    <AboutPrinciples />
+    <AboutClose />
+  </div>
+</BaseLayout>
+
+<style>
+  .about-page {
+    background: var(--color-white);
+    color: var(--color-deep);
+    -webkit-font-smoothing: antialiased;
+  }
+</style>

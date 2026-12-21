@@ -1,0 +1,131 @@
+---
+import { aboutPrinciples, principlesImage } from '../../data/about';
+
+const total = String(aboutPrinciples.length).padStart(2, '0');
+---
+<section class="about-principles" id="principles" aria-label="Principles">
+  {aboutPrinciples.map((p, i) => (
+    <article class="principle" aria-labelledby={`about-principle-${i + 1}`}>
+      <p class="number">{String(i + 1).padStart(2, '0')} / {total}</p>
+      <h2 id={`about-principle-${i + 1}`}>{p.title}</h2>
+      <p class="text">{p.text}</p>
+      <p class="line">{p.line}</p>
+    </article>
+  ))}
+
+  <span class="thread" aria-hidden="true"></span>
+
+  <div class="media">
+    <img
+      class="hand"
+      style={`--ratio: ${principlesImage.width / principlesImage.height}`}
+      src={principlesImage.src}
+      width={principlesImage.width}
+      height={principlesImage.height}
+      alt={principlesImage.alt}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</section>
+
+<style>
+  .about-principles {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(3.5rem, 5vw, 5rem) minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto);
+    row-gap: var(--space-5);
+    padding-block: 0 var(--space-5);
+    background: var(--color-white);
+  }
+  .media {
+    grid-column: 3; grid-row: 1 / 4;
+    align-self: center;
+    display: flex; justify-content: center;
+    padding-right: var(--gutter);
+  }
+  .hand {
+    width: min(100%, calc(var(--about-image-height) * var(--ratio)));
+    height: auto;
+    -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
+  }
+
+  .thread {
+    grid-column: 2; grid-row: 1 / 4;
+    justify-self: center;
+    width: 1px;
+    background: var(--color-thread);
+  }
+
+  .principle {
+    grid-column: 1;
+    justify-self: end;
+    display: flex; flex-direction: column; gap: var(--space-3);
+    width: 100%;
+    max-width: calc(var(--measure) + var(--gutter));
+    padding-left: var(--gutter);
+  }
+  .principle > * { margin: 0; }
+  .number {
+    display: flex; align-items: center; gap: var(--space-2);
+    font-size: 0.75rem; letter-spacing: var(--tracking-caps); text-transform: uppercase;
+    color: var(--color-text-faint);
+  }
+  .number::before { content: ''; width: 2.5rem; height: 1px; background: var(--color-script-blue); }
+  h2 {
+    font-weight: 300;
+    font-size: clamp(1.5rem, 2.3vw, 2.4rem);
+    line-height: 1.3;
+    letter-spacing: var(--tracking-title);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .text {
+    font-size: clamp(1rem, 1.15vw, 1.2rem); line-height: 1.7;
+    color: var(--color-text-soft);
+  }
+  .line {
+    padding-top: var(--space-2);
+    border-top: 1px solid rgb(var(--color-deep-rgb) / 0.12);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.4vw, 1.4rem); line-height: 1.5;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const root = document.querySelector<HTMLElement>('.about-principles');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) initPrinciples(root);
+
+  function initPrinciples(root: HTMLElement) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const hand = root.querySelector<HTMLImageElement>('.hand');
+    if (hand) {
+      gsap.set(hand, { y: 24, autoAlpha: 0 });
+      const ready = hand.decode().catch(() => {});
+      ScrollTrigger.create({
+        trigger: hand,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => ready.then(() => gsap.to(hand, { y: 0, autoAlpha: 1, duration: 1, ease: 'power3.out' })),
+      });
+    }
+
+    root.querySelectorAll<HTMLElement>('.principle').forEach((principle) => {
+      gsap.from(principle.children, {
+        y: 16,
+        autoAlpha: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: principle, start: 'top 85%', once: true },
+      });
+    });
+  }
+</script>

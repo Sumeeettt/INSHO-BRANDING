@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import HomeLoader from '../components/home/home-loader.astro';
+import HeroPlanScroll from '../components/home/hero-plan-scroll.astro';
+import VenueScene from '../components/home/venue-scene.astro';
+import EventTypes from '../components/home/event-types.astro';
+import EnablesDrum from '../components/home/enables-drum.astro';
+import SiteFooter from '../components/common/site-footer.astro';
+---
+<BaseLayout title="Event Design Intelligence Studio">
+  <Fragment slot="head">
+    <link rel="preload" as="image" href="/images/home/hero/plan-scroll-1920.webp" imagesrcset="/images/home/hero/plan-scroll-960.webp 960w, /images/home/hero/plan-scroll-1920.webp 1920w" imagesizes="(max-width: 900px) 100vw, 70vw" fetchpriority="high" />
+  </Fragment>
+  <HomeLoader />
+  <HeroPlanScroll />
+  <VenueScene />
+  <EventTypes />
+  <EnablesDrum />
+  <SiteFooter />
+</BaseLayout>

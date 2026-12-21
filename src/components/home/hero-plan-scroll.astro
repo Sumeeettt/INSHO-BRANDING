@@ -1,0 +1,524 @@
+---
+const img = '/images/home/hero';
+import { heroMarks, heroOutro } from '../../data/hero-marks';
+
+const wordmark = 'inshō';
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="hero-plan" aria-label="Insho — Event Design Intelligence">
+  <div class="stage">
+    <p class="wordmark" aria-hidden="true">
+      {[...wordmark].map((ch) => <span class="wordmark-letter">{ch}</span>)}
+    </p>
+
+    <div class="copy">
+      <h1 class="title">
+        <span class="title-line">One Vision</span>
+      </h1>
+      <p class="kicker">Complete event design intelligence</p>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lede">Where a creative vision becomes a design every team can read.</p>
+    </div>
+
+    <div class="art">
+      <div class="art-tilt">
+        <img
+          class="art-image"
+          src={`${img}/plan-scroll-1920.webp`}
+          srcset={`${img}/plan-scroll-960.webp 960w, ${img}/plan-scroll-1920.webp 1920w`}
+          sizes="(max-width: 900px) 100vw, 70vw"
+          alt="An event floor plan unrolling from a blueprint scroll into a 3D venue with a stage, arches, exhibitor booths and seating"
+          width="1920"
+          height="719"
+          fetchpriority="high"
+          decoding="async"
+          data-loader-asset
+        />
+        <div class="marks-wash" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <ol class="marks-copy marks-list" aria-label="What Insho does">
+      {heroMarks.map((m, i) => (
+        <li class="mark-item">
+          <span class="mark-count">{pad(i + 1)} / {pad(heroMarks.length)}</span>
+          <span class="mark-title">{m.title}</span>
+          <span class="mark-line">{m.line}</span>
+          <span class="mark-details">{m.details.join(' · ')}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="marks-copy marks-outro">
+      <div class="mark-item outro-item">
+        <p class="mark-title">{heroOutro.title}</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hero-plan {
+    position: relative;
+    height: 220vh;
+    background: var(--color-white);
+    color: var(--color-deep);
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    perspective: 1400px;
+  }
+
+  .wordmark {
+    position: absolute;
+    left: var(--gutter);
+    top: max(21svh, 8rem);
+    margin: 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font);
+    font-weight: 200;
+    font-size: clamp(3.5rem, 6.2vw, 6.5rem);
+    line-height: 1;
+    letter-spacing: 0.08em;
+  }
+  .wordmark-letter {
+    display: inline-block;
+  }
+
+  .copy {
+    position: absolute;
+    left: calc(var(--gutter) + clamp(4.5rem, 12vw, 14rem));
+    top: max(19svh, 7rem);
+    max-width: 34rem;
+  }
+  .title {
+    margin: 0;
+    font-family: var(--font);
+    font-weight: 200;
+    font-size: clamp(2.75rem, 5.2vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .title-line {
+    display: inline-block;
+  }
+  .kicker {
+    margin: 1.1rem 0 0 5.5rem;
+    font-size: clamp(0.8rem, 1.15vw, 1.1rem);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .rule {
+    display: block;
+    width: 5.5rem;
+    height: 1px;
+    margin-top: 1.4rem;
+    background: currentColor;
+    transform-origin: left center;
+  }
+  .lede {
+    max-width: 22rem;
+    margin: 2.6rem 0 0 2rem;
+    font-size: clamp(1.05rem, 1.25vw, 1.3rem);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    color: rgb(var(--color-deep-rgb) / 0.8);
+  }
+  .art {
+    position: absolute;
+    right: 4vw;
+    bottom: 13svh;
+    width: min(66vw, 140svh);
+    aspect-ratio: 1920 / 719;
+    will-change: transform;
+  }
+  .art-tilt {
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .art-image {
+    width: 100%;
+    height: 100%;
+  }
+  .art.has-cloth .art-image {
+    visibility: hidden;
+  }
+
+  .art.has-cloth .marks-wash { display: none; }
+  .marks-wash {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    left: -10%;
+    top: -10%;
+    width: 120%;
+    height: 120%;
+    background: rgb(255 255 255 / 0.74);
+    --x: 50%;
+    --y: 50%;
+    --rx: 10%;
+    --ry: 20%;
+    -webkit-mask-image: radial-gradient(ellipse var(--rx) var(--ry) at var(--x) var(--y), transparent 45%, #000 100%);
+    mask-image: radial-gradient(ellipse var(--rx) var(--ry) at var(--x) var(--y), transparent 45%, #000 100%);
+  }
+
+  .marks-copy {
+    display: none;
+  }
+  .has-marks .marks-copy {
+    display: block;
+    position: absolute;
+    left: var(--gutter);
+    top: max(17svh, 6.5rem);
+    width: min(36rem, 40vw);
+    height: 14rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .has-marks .marks-list {
+    right: var(--gutter);
+    bottom: max(15svh, 5.5rem);
+    width: auto;
+    height: auto;
+  }
+  .has-marks .marks-outro {
+    top: auto;
+    bottom: max(10svh, 3rem);
+    right: var(--gutter);
+    width: auto;
+    height: auto;
+  }
+  .has-marks .marks-outro .outro-item {
+    position: relative;
+    align-items: center;
+    text-align: center;
+  }
+  .has-marks .outro-item .mark-title {
+    margin: 0;
+    white-space: nowrap;
+  }
+  .has-marks .mark-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .has-marks .marks-list .mark-item {
+    inset: 0 auto auto 0;
+    width: min(36rem, 40vw);
+  }
+  .has-marks .marks-list .mark-item:nth-child(even) {
+    inset: auto 0 0 auto;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .mark-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .mark-count {
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(var(--color-deep-rgb) / 0.6);
+  }
+  .mark-title {
+    margin-top: 0.9rem;
+    font-weight: 200;
+    font-size: clamp(2.4rem, 4vw, 4.2rem);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .mark-line {
+    margin-top: 0.9rem;
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+    color: rgb(var(--color-deep-rgb) / 0.82);
+  }
+  .mark-details {
+    margin-top: 1.1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(var(--color-deep-rgb) / 0.62);
+  }
+
+  .hero-plan.has-marks {
+    height: 900vh;
+  }
+  .hero-plan.marks-static {
+    height: auto;
+  }
+  .marks-static .stage {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+  .marks-static .marks-copy {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
+    margin: 100svh 0 0;
+    padding: 4rem var(--gutter) 2rem;
+    list-style: none;
+  }
+  .marks-static .marks-outro {
+    display: none;
+  }
+  .marks-static .mark-title {
+    font-size: 1.6rem;
+  }
+
+  @media (max-width: 900px) {
+    .wordmark {
+      left: 1.25rem;
+      top: 13svh;
+      font-size: 3rem;
+    }
+    .copy {
+      left: 5.5rem;
+      right: 1.25rem;
+      top: 14svh;
+    }
+    .kicker {
+      margin-left: 0;
+    }
+    .lede {
+      margin-left: 0;
+    }
+    .art {
+      left: -6vw;
+      right: auto;
+      bottom: 16svh;
+      width: 112vw;
+    }
+  }
+
+  .hero-plan.is-animated :is(.wordmark-letter, .title-line, .kicker, .rule, .lede) {
+    opacity: 0;
+  }
+  .hero-plan.is-animated .art:not(.has-cloth) {
+    clip-path: inset(0 0 0 100%);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { CustomEase } from 'gsap/CustomEase';
+  import { onLoaderDone } from '../../lib/loader-signal';
+  import { getDeviceTier } from '../../lib/device-tier';
+  import { holdScroll } from '../../lib/smooth-scroll';
+  import type { PlanCloth } from '../../lib/plan-scroll-cloth';
+  import { heroMarks, planSize } from '../../data/hero-marks';
+
+  gsap.registerPlugin(ScrollTrigger, CustomEase);
+  CustomEase.create('ae-out', '0.16, 1, 0.3, 1');
+  CustomEase.create('unroll', '0.65, 0, 0.2, 1');
+
+  const section = document.querySelector<HTMLElement>('.hero-plan');
+
+  if (section) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tier = getDeviceTier();
+    const stage = section.querySelector<HTMLElement>('.stage')!;
+    const art = section.querySelector<HTMLElement>('.art')!;
+    const tilt = section.querySelector<HTMLElement>('.art-tilt')!;
+    const image = section.querySelector<HTMLImageElement>('.art-image')!;
+    const letters = section.querySelectorAll<HTMLElement>('.wordmark-letter');
+    const wordmark = section.querySelector<HTMLElement>('.wordmark')!;
+    const copy = section.querySelectorAll<HTMLElement>('.title-line, .kicker, .lede');
+    const rule = section.querySelector<HTMLElement>('.rule')!;
+    let cloth: PlanCloth | null = null;
+
+    async function mountCloth() {
+      if (tier === 'low') return;
+      await image.decode().catch(() => undefined);
+      const { createPlanCloth } = await import('../../lib/plan-scroll-cloth');
+      cloth = createPlanCloth(tilt, image, tier);
+      if (cloth) {
+        cloth.setAmp(1.1);
+        art.classList.add('has-cloth');
+      }
+    }
+
+    function intro() {
+      const tl = gsap.timeline();
+      if (cloth) {
+        const c = cloth;
+        const unroll = { v: 0 };
+        tl.to(unroll, { v: 1, duration: 2, ease: 'unroll', onUpdate: () => c.setReveal(unroll.v) }, 0)
+          .fromTo(art, { x: 40 }, { x: 0, duration: 2, ease: 'unroll' }, 0);
+      } else {
+        tl.fromTo(art, { clipPath: 'inset(0% 0% 0% 100%)', x: 40 }, { clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 1.8, ease: 'unroll' }, 0);
+      }
+      return tl
+        .fromTo(letters, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: 'ae-out', stagger: 0.06 }, 0.15)
+        .fromTo(copy, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, ease: 'ae-out', stagger: 0.1 }, 0.3)
+        .fromTo(rule, { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'ae-out' }, 0.55);
+    }
+
+    function idle() {
+      if (cloth) {
+        const c = cloth;
+        stage.addEventListener('pointermove', (e) => {
+          const r = art.getBoundingClientRect();
+          const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+          c.setPointer(e.clientX, e.clientY, inside && !marksActive);
+        });
+        stage.addEventListener('pointerleave', (e) => c.setPointer(e.clientX, e.clientY, false));
+        return;
+      }
+      const float = gsap.to(tilt, { y: -8, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top bottom',
+        end: 'bottom top',
+        onToggle: (self) => (self.isActive ? float.play() : float.pause()),
+      });
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const rotX = gsap.quickTo(tilt, 'rotationX', { duration: 1.2, ease: 'power3.out' });
+      const rotY = gsap.quickTo(tilt, 'rotationY', { duration: 1.2, ease: 'power3.out' });
+      stage.addEventListener('pointermove', (e) => {
+        rotY((e.clientX / window.innerWidth - 0.5) * 6);
+        rotX((e.clientY / window.innerHeight - 0.5) * -4);
+      });
+    }
+
+    const GROW = 1.8;
+    const TRANS = 0.36;
+    const HOLD = 0.44;
+    const STEP = TRANS + HOLD;
+    const beat = (i: number) => GROW + STEP * i;
+    const CLOSE = beat(heroMarks.length);
+    const CLOSE_TRANS = 0.55;
+    const CLOSE_HOLD = 0.25;
+    const END = CLOSE + CLOSE_TRANS + CLOSE_HOLD;
+    let marksActive = false;
+
+    const smooth = (v: number) => {
+      const c = gsap.utils.clamp(0, 1, v);
+      return c * c * (3 - 2 * c);
+    };
+    function ampAt(t: number) {
+      if (t < CLOSE) return gsap.utils.interpolate(1.1, 0.75, smooth(t / GROW));
+      return gsap.utils.interpolate(0.75, 1.1, smooth((t - CLOSE) / 0.5));
+    }
+
+    const wash = section.querySelector<HTMLElement>('.marks-wash')!;
+    const items = section.querySelectorAll<HTMLElement>('.marks-list .mark-item');
+    const outro = section.querySelector<HTMLElement>('.outro-item')!;
+    const WASH_SPARE = 0.1;
+    const toWash = (v: number, size: number) => ((WASH_SPARE + v / size) / (1 + 2 * WASH_SPARE)) * 100;
+    const light = { x: 0, y: 0, rx: 0, ry: 0, wash: 0 };
+    const paintLight = () => {
+      if (cloth) {
+        cloth.setWash(light.wash, light.x / planSize.width, light.y / planSize.height, light.rx / planSize.width, light.ry / planSize.height);
+        return;
+      }
+      wash.style.opacity = String(light.wash);
+      wash.style.setProperty('--x', `${toWash(light.x, planSize.width)}%`);
+      wash.style.setProperty('--y', `${toWash(light.y, planSize.height)}%`);
+      wash.style.setProperty('--rx', `${(light.rx / planSize.width / (1 + 2 * WASH_SPARE)) * 100}%`);
+      wash.style.setProperty('--ry', `${(light.ry / planSize.height / (1 + 2 * WASH_SPARE)) * 100}%`);
+    };
+    const lightTo = (i: number) => ({ x: heroMarks[i].x, y: heroMarks[i].y, rx: heroMarks[i].rx, ry: heroMarks[i].ry });
+
+    function scroll() {
+      const centreShift = (axis: 'x' | 'y') => () => {
+        const s = stage.getBoundingClientRect();
+        const a = art.getBoundingClientRect();
+        const t = gsap.getProperty(art, axis) as number;
+        return axis === 'x'
+          ? s.left + s.width / 2 - (a.left + a.width / 2 - t)
+          : s.top + s.height * 0.5 - (a.top + a.height / 2 - t);
+      };
+      const outroBox = stage.querySelector<HTMLElement>('.marks-outro')!;
+      const closeFit = () => {
+        const h = art.offsetHeight;
+        const top = Math.max(stage.clientHeight * 0.1, 80);
+        const bottom = outroBox.offsetTop - Math.max(stage.clientHeight * 0.05, 28);
+        const avail = Math.max(bottom - top, h * 0.6);
+        const scale = Math.min(1.08, avail / h);
+        return { scale, y: top + avail / 2 - (art.offsetTop + h / 2) };
+      };
+      Object.assign(light, lightTo(0));
+      paintLight();
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true,
+          invalidateOnRefresh: true,
+          onUpdate: () => {
+            const t = tl.time();
+            cloth?.setAmp(ampAt(t));
+            marksActive = t > GROW && t < CLOSE + 0.5 * TRANS;
+          },
+        },
+      });
+      const OUT = 0.45 * TRANS;
+      const IN = TRANS - OUT;
+      tl.to([...copy, rule, wordmark], { y: -24, autoAlpha: 0, duration: 0.4, ease: 'power1.inOut', stagger: 0.04 }, GROW - 0.45)
+        .to(art, { x: centreShift('x'), y: centreShift('y'), scale: 1.12, duration: GROW, ease: 'power1.inOut' }, 0)
+        .to(light, { wash: 1, duration: TRANS, ease: 'power2.inOut', onUpdate: paintLight }, beat(0));
+      tl.to(art, { scale: 1.2, duration: CLOSE - GROW, ease: 'none' }, GROW);
+
+      heroMarks.forEach((_, i) => {
+        const s = beat(i);
+        if (i > 0) {
+          tl.to(items[i - 1], { y: -24, opacity: 0, duration: OUT, ease: 'power2.in' }, s)
+            .to(light, { ...lightTo(i), duration: TRANS, ease: 'power2.inOut', onUpdate: paintLight }, s);
+        }
+        tl.fromTo(items[i], { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: IN, ease: 'power2.out' }, s + OUT)
+          .to(items[i], { y: -10, duration: HOLD, ease: 'none' }, s + TRANS);
+      });
+
+      const outroTitle = outro.querySelector<HTMLElement>('.mark-title')!;
+      tl.set(outro, { opacity: 1 }, 0)
+        .fromTo(outroTitle, { autoAlpha: 0, y: 24 }, { autoAlpha: 0, y: 24, duration: 0 }, 0)
+        .to(items[heroMarks.length - 1], { y: -24, opacity: 0, duration: OUT, ease: 'power2.in' }, CLOSE)
+        .to(light, { wash: 0, duration: CLOSE_TRANS, ease: 'power2.inOut', onUpdate: paintLight }, CLOSE)
+        .to(art, { y: () => closeFit().y, scale: () => closeFit().scale, duration: CLOSE_TRANS + 0.15, ease: 'power3.inOut' }, CLOSE)
+        .to(outroTitle, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, CLOSE + 0.3)
+        .set({}, {}, END);
+    }
+
+    if (reducedMotion) {
+      section.classList.add('marks-static');
+    } else {
+      section.classList.add('is-animated', 'has-marks');
+      holdScroll(true);
+      const ready = mountCloth().catch(() => undefined);
+      section.style.height = `${(END + 1) * 100}vh`;
+      onLoaderDone(() => {
+        ready.then(() =>
+          intro().then(() => {
+            section.classList.remove('is-animated');
+            gsap.set(art, { clearProps: 'clipPath' });
+            idle();
+            scroll();
+            ScrollTrigger.refresh();
+            holdScroll(false);
+          }),
+        );
+      });
+    }
+  }
+</script>

@@ -1,0 +1,380 @@
+---
+import '@fontsource/anton/latin-400.css';
+import { enables, enablesLabel } from '../../data/enables';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="enables" aria-labelledby="enables-label">
+  <div class="pin">
+    <div class="eyebrow">
+      <span class="eb-index" aria-hidden="true"><span class="index-reel">{[...enables, enables[0]].map((_, i) => <span>{pad((i % enables.length) + 1)}</span>)}</span></span>
+      <span class="eb-rule" aria-hidden="true"></span>
+      <h2 id="enables-label" class="eb-label">{enablesLabel}</h2>
+    </div>
+
+    <ul class="visually-hidden">
+      {enables.map((e) => <li>{e.name}: {e.line}</li>)}
+    </ul>
+
+    <div class="drum" aria-hidden="true">
+      <div class="axis">
+        {enables.map((e, i) => <div class="row" data-index={i}>{e.name}</div>)}
+      </div>
+    </div>
+
+    <div class="steps">
+      <button type="button" class="arrow" data-step="-1" aria-label="Previous service">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.5 12 8.5l6 6" /></svg>
+      </button>
+      <button type="button" class="arrow" data-step="1" aria-label="Next service">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg>
+      </button>
+    </div>
+
+    <div class="bar">
+      <div class="lines" aria-hidden="true">
+        {enables.map((e) => <p class="line">{e.line}</p>)}
+      </div>
+      <div class="controls">
+        <nav class="ticks" aria-label="Jump to a service">
+          {enables.map((e) => <button type="button" class="tick" aria-label={e.name}><i></i></button>)}
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .enables {
+    --u: min(calc(100vw / 1920), calc(100svh / 1080));
+    --ink: var(--color-deep);
+    --ink-rgb: var(--color-deep-rgb);
+    position: relative;
+    height: 100svh;
+    min-height: 36rem;
+    background: var(--color-white);
+    color: var(--ink);
+  }
+  .pin {
+    position: relative;
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: clamp(64px, 11vh, 120px) clamp(20px, 4vw, 56px) clamp(28px, 5vh, 48px);
+    overflow: hidden;
+  }
+
+  .eyebrow {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: calc(16 * var(--u));
+    font-size: max(0.8rem, calc(15 * var(--u)));
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: rgb(var(--ink-rgb) / 0.72);
+    white-space: nowrap;
+  }
+  .eb-index {
+    display: inline-block;
+    width: 2.2ch;
+    height: 1.2em;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+  .index-reel { display: block; will-change: transform; }
+  .index-reel span { display: block; height: 1.2em; line-height: 1.2; }
+  .eb-rule {
+    width: calc(32 * var(--u));
+    min-width: 20px;
+    height: 1px;
+    background: currentColor;
+  }
+  .eb-label { font: inherit; letter-spacing: inherit; }
+
+  .drum {
+    position: relative;
+    min-height: 0;
+    perspective: 1700px;
+  }
+  .axis {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+  }
+  .row {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-family: var(--font-display);
+    font-size: 100px;
+    font-weight: 400;
+    line-height: 0.92;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ink);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform, opacity;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+  }
+  .enables:not(.is-ready) .row:not(:first-child) { visibility: hidden; }
+
+  .bar {
+    display: grid;
+    justify-items: center;
+    gap: calc(28 * var(--u));
+    padding-top: calc(20 * var(--u));
+  }
+
+  .controls { display: flex; align-items: center; }
+
+  .steps {
+    position: absolute;
+    right: clamp(20px, 7vw, 140px);
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    gap: calc(14 * var(--u));
+    z-index: 2;
+  }
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: max(48px, calc(68 * var(--u)));
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .arrow[data-step='1'] { background: var(--ink); color: var(--color-white); }
+  .arrow svg {
+    width: 42%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .arrow:hover { background: var(--ink); color: var(--color-white); }
+  .arrow[data-step='-1']:hover svg { transform: translateY(-2px); }
+  .arrow[data-step='1']:hover svg { transform: translateY(2px); }
+  .arrow:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+  .ticks { display: flex; gap: 6px; }
+  .tick {
+    position: relative;
+    width: 28px;
+    height: 13px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .tick::before, .tick i {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6px;
+    height: 1px;
+    background: rgb(var(--ink-rgb) / 0.18);
+  }
+  .tick i {
+    background: var(--ink);
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  .tick:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+
+  .lines {
+    display: grid;
+    width: min(60ch, 100%);
+    text-align: center;
+  }
+  .line {
+    grid-area: 1 / 1;
+    align-self: end;
+    margin: 0;
+    text-wrap: balance;
+    font-size: max(1rem, calc(22 * var(--u)));
+    line-height: 1.45;
+    letter-spacing: 0.03em;
+    color: rgb(var(--ink-rgb) / 0.82);
+    will-change: transform, opacity;
+  }
+  .line:not(:first-child) { visibility: hidden; opacity: 0; }
+
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { enables } from '../../data/enables';
+
+  const root = document.querySelector<HTMLElement>('.enables');
+  if (root) initEnables(root);
+
+  function initEnables(root: HTMLElement) {
+    const VISIBLE = 2;
+    const PITCH = 1.14;
+    const TILT_DEG = 10;
+    const SMOOTH = 7;
+    const FADE = [1, 0.58, 0.26, 0];
+
+    const N = enables.length;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = <T extends Element = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+    const drum = root.querySelector<HTMLElement>('.drum')!;
+    const axis = root.querySelector<HTMLElement>('.axis')!;
+    const eyebrow = root.querySelector<HTMLElement>('.eyebrow')!;
+    const reel = root.querySelector<HTMLElement>('.index-reel')!;
+    const rows = $('.row');
+    const lines = $('.line');
+    const ticks = $<HTMLButtonElement>('.tick');
+    const fills = ticks.map((t) => t.firstElementChild as HTMLElement);
+
+    const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
+    const mod = (v: number) => ((v % N) + N) % N;
+    const ringDist = (v: number) => mod(v + N / 2) - N / 2;
+    const fadeAt = (a: number) => {
+      const t = Math.min(a, FADE.length - 1);
+      const i = Math.min(Math.floor(t), FADE.length - 2);
+      return FADE[i] + (FADE[i + 1] - FADE[i]) * (t - i);
+    };
+
+    let pitch = 110;
+    let squeeze: number[] = [];
+    function layout() {
+      rows.forEach((r) => (r.style.fontSize = '100px'));
+      const raw = rows.map((r) => r.offsetWidth);
+      const sorted = [...raw].sort((a, b) => a - b);
+      const fitW = drum.clientWidth < 720 ? sorted[Math.floor(N * 0.6)] : sorted[N - 1];
+      const byWidth = ((drum.clientWidth * 0.8) / fitW) * 100;
+      const byHeight = drum.clientHeight / ((VISIBLE * 2 + 1) * PITCH + 0.9);
+      const base = Math.max(28, Math.min(172, byWidth, byHeight));
+      pitch = base * PITCH;
+      const avail = drum.clientWidth * 0.94;
+      squeeze = raw.map((w) => Math.min(1, avail / ((w * base) / 100)));
+      rows.forEach((r) => (r.style.fontSize = `${base}px`));
+    }
+
+    function readScroll() {
+      const r = root.getBoundingClientRect();
+      const vh = innerHeight;
+      return {
+        enter: clamp(1 - r.top / vh),
+        exit: clamp(-r.top / vh),
+      };
+    }
+
+    let target = 0;
+    function go(i: number) {
+      target += ringDist(i - mod(target));
+      wake();
+    }
+    function step(dir: number) {
+      target = Math.round(target) + dir;
+      wake();
+    }
+
+    let pos = 0;
+    let enter = 0;
+    let exit = 0;
+    function render() {
+      const tilt = reduced ? 0 : (1 - easeOut(enter)) * 55 - exit * 40;
+      axis.style.transform = `rotateX(${tilt.toFixed(2)}deg)`;
+      axis.style.opacity = (clamp(enter * 1.6) * (1 - exit)).toFixed(3);
+
+      rows.forEach((el, i) => {
+        const d = ringDist(i - pos);
+        const vis = clamp(VISIBLE + 1 - Math.abs(d));
+        el.style.transform = `translate(-50%, -50%) translateY(${(d * pitch).toFixed(1)}px) rotateX(${(-d * TILT_DEG).toFixed(2)}deg) scaleX(${squeeze[i].toFixed(4)})`;
+        el.style.opacity = (vis * fadeAt(Math.abs(d))).toFixed(3);
+        el.style.visibility = vis > 0 ? 'visible' : 'hidden';
+      });
+
+      const e = easeOut(enter * 1.6);
+      eyebrow.style.opacity = (e * (1 - exit)).toFixed(3);
+      eyebrow.style.transform = `translateY(${((1 - e) * 12).toFixed(1)}px)`;
+
+      const at = mod(pos);
+      reel.style.transform = `translateY(${(-at * 1.2).toFixed(4)}em)`;
+      fills.forEach((f, i) => (f.style.transform = `scaleX(${clamp(1 - Math.abs(ringDist(at - i))).toFixed(3)})`));
+
+      const shown = clamp(enter * 2 - 1) * (1 - exit);
+      lines.forEach((p, i) => {
+        const d = ringDist(i - pos);
+        const o = clamp(1 - Math.abs(d) * 2.2);
+        p.style.opacity = (o * shown).toFixed(3);
+        p.style.transform = `translateY(${(d * 18).toFixed(1)}px)`;
+        p.style.visibility = o > 0 ? 'visible' : 'hidden';
+      });
+    }
+
+    let near = false;
+    let running = false;
+    const tick = (_time: number, deltaMs: number) => {
+      const s = readScroll();
+      const k = reduced ? 1 : 1 - Math.exp((-Math.min(64, deltaMs) / 1000) * SMOOTH);
+      pos += (target - pos) * k;
+      enter += (s.enter - enter) * k;
+      exit += (s.exit - exit) * k;
+      if (Math.abs(target - pos) < 0.001) pos = target;
+      render();
+    };
+    function wake() {
+      if (near && !running) {
+        gsap.ticker.add(tick);
+        running = true;
+      }
+    }
+    new IntersectionObserver(
+      ([entry]) => {
+        near = entry.isIntersecting;
+        if (near) wake();
+        else if (running) {
+          gsap.ticker.remove(tick);
+          running = false;
+        }
+      },
+      { rootMargin: '20% 0px' },
+    ).observe(root);
+
+    rows.forEach((r, i) => r.addEventListener('click', () => go(i)));
+    ticks.forEach((t, i) => t.addEventListener('click', () => go(i)));
+    $<HTMLButtonElement>('.arrow').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.step))));
+    root.querySelector('.steps')!.addEventListener('keydown', (e) => {
+      const key = (e as KeyboardEvent).key;
+      if (key !== 'ArrowUp' && key !== 'ArrowDown') return;
+      e.preventDefault();
+      step(key === 'ArrowDown' ? 1 : -1);
+    });
+
+    const settle = () => {
+      layout();
+      const s = readScroll();
+      enter = s.enter;
+      exit = s.exit;
+      render();
+      root.classList.add('is-ready');
+    };
+    document.fonts
+      .load('100px Anton')
+      .catch(() => undefined)
+      .then(settle);
+    let resizeTimer = 0;
+    addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        layout();
+        render();
+      }, 120);
+    });
+  }
+</script>

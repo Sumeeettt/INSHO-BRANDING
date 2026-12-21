@@ -1,0 +1,27 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/utilities.css';
+import SiteHeader from '../components/common/site-header.astro';
+
+interface Props { title: string; description?: string }
+const { title, description = 'Insho by Pavonine — Event Design Intelligence Studio.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} | Insho by Pavonine</title>
+    <slot name="head" />
+  </head>
+  <body>
+    <SiteHeader />
+    <main><slot /></main>
+    <script>
+      import { startSmoothScroll } from '../lib/smooth-scroll';
+      startSmoothScroll();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,304 @@
+---
+
+---
+<script is:inline>
+  try {
+    if (sessionStorage.getItem('insho:loader-seen')) document.documentElement.dataset.loaderSkip = 'true';
+  } catch {}
+</script>
+<div class="loader" aria-hidden="true">
+  <span class="loader-track"><span class="loader-progress"></span></span>
+  <span class="loader-count loader-count-start">Loading<span class="loader-dot">.</span><span class="loader-dot">.</span><span class="loader-dot">.</span></span>
+  <span class="loader-count loader-count-end">0%</span>
+  <div class="block-scene">
+    <div class="block">
+      {[0, 1, 2].map((i) => (
+        <div class="slab" style={`--i: ${i}`}>
+          <span class="face face-top"></span>
+          <span class="face face-front"></span>
+          <span class="face face-right"></span>
+        </div>
+      ))}
+      <span class="solid solid-top"></span>
+      <span class="solid solid-right"></span>
+      <span class="block-face"></span>
+    </div>
+  </div>
+  <span class="loader-grain"></span>
+</div>
+
+<style>
+  :global(html[data-loader-skip]) .loader {
+    display: none;
+  }
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    background: var(--color-white);
+    color: var(--color-deep);
+    pointer-events: none;
+  }
+  .loader.is-done {
+    display: none;
+  }
+  .loader-track {
+    position: absolute;
+    left: var(--space-3);
+    right: var(--space-3);
+    top: 50%;
+    height: 1px;
+    background: rgb(var(--color-deep-rgb) / 0.12);
+  }
+  .loader-count {
+    position: absolute;
+    top: 50%;
+    font-family: var(--font);
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1;
+  }
+  .loader-count-start {
+    letter-spacing: 0.06em;
+    left: var(--space-3);
+    transform: translateY(calc(-100% - 0.75rem));
+  }
+  .loader-dot {
+    display: inline-block;
+  }
+  .loader-count-end {
+    right: var(--space-3);
+    transform: translateY(0.75rem);
+  }
+  .loader-progress {
+    position: absolute;
+    inset: 0;
+    background: var(--color-deep);
+    transform: scaleX(0);
+    transform-origin: center;
+  }
+  .block-scene {
+    --size: clamp(3rem, 6.5vw, 5rem);
+    --half: calc(var(--size) / 2);
+    --band: calc(var(--size) * 1.6);
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    transform-style: preserve-3d;
+  }
+  .block {
+    --rx: -30deg;
+    --ry: -45deg;
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+  }
+  .block-face,
+  .solid {
+    position: absolute;
+    opacity: 0;
+    backface-visibility: hidden;
+  }
+  .block-face {
+    inset: -1px;
+    background: #f9fafb;
+    transform: translateZ(calc(var(--half) + 1px));
+  }
+  .solid {
+    left: -1px;
+    top: -1px;
+    width: calc(var(--size) + 2px);
+    height: calc(var(--size) + 2px);
+  }
+  .solid-top {
+    background: #fdfdfe;
+    transform-origin: 50% 0;
+    transform: translateZ(calc(var(--half) * -1 - 1px)) rotateX(90deg);
+  }
+  .solid-right {
+    background: #e9ebf0;
+    transform: rotateY(90deg) translateZ(calc(var(--half) + 1px));
+  }
+  .slab {
+    position: absolute;
+    left: 0;
+    top: calc(var(--i) * var(--size) / 3);
+    width: var(--size);
+    height: calc(var(--size) / 3);
+    transform-style: preserve-3d;
+    --sy: calc(var(--i) * var(--size) / 3);
+  }
+  .face {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--size);
+    height: 100%;
+    overflow: hidden;
+    backface-visibility: hidden;
+    background: var(--color-pearl);
+    opacity: 0;
+  }
+  .face::before,
+  .face::after {
+    content: '';
+    position: absolute;
+  }
+  .face::before {
+    left: calc(-1 * var(--fx) - var(--band));
+    top: calc(-1 * var(--fy) - var(--band));
+    width: calc(var(--size) * 4 + var(--band) * 2);
+    height: calc(var(--size) * 3 + var(--band) * 2);
+    background: repeating-linear-gradient(
+      135deg,
+      var(--color-pearl) 0,
+      var(--color-iris-cyan) calc(var(--band) * 0.3),
+      var(--color-iris-lilac) calc(var(--band) * 0.46),
+      var(--color-white) calc(var(--band) * 0.58),
+      var(--color-pearl) var(--band)
+    );
+    animation: chroma-flow 4.5s linear infinite;
+  }
+  .face::after {
+    inset: 0;
+  }
+  @keyframes chroma-flow {
+    to {
+      transform: translate(calc(var(--band) * 0.7071), calc(var(--band) * 0.7071));
+    }
+  }
+  .face-front {
+    --fx: var(--size);
+    --fy: calc(var(--size) + var(--sy));
+    transform: translateZ(var(--half));
+  }
+  .face-right {
+    --fx: calc(var(--size) * 2);
+    --fy: calc(var(--size) + var(--sy));
+    transform: rotateY(90deg) translateZ(var(--half));
+  }
+  .face-right::after {
+    background: rgb(var(--color-deep-rgb) / 0.16);
+  }
+  .face-top {
+    --fx: var(--size);
+    --fy: var(--sy);
+    height: var(--size);
+    transform-origin: 50% 0;
+    transform: translateZ(calc(var(--half) * -1)) rotateX(90deg);
+  }
+  .face-top::after {
+    background: rgb(255 255 255 / 0.2);
+  }
+  .loader-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { CustomEase } from 'gsap/CustomEase';
+  import { markLoaderDone } from '../../lib/loader-signal';
+
+  gsap.registerPlugin(CustomEase);
+  CustomEase.create('ae-out', '0.16, 1, 0.3, 1');
+
+  const loader = document.querySelector<HTMLElement>('.loader');
+
+  history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+
+  function waitForImage(img: HTMLImageElement): Promise<void> {
+    if (img.complete) return Promise.resolve();
+    return img.decode().catch(() => undefined);
+  }
+
+  function done() {
+    loader?.classList.add('is-done');
+    markLoaderDone();
+  }
+
+  const skip = document.documentElement.dataset.loaderSkip === 'true';
+  try {
+    sessionStorage.setItem('insho:loader-seen', '1');
+  } catch {}
+
+  if (!loader || skip || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    done();
+  } else {
+    const block = loader.querySelector<HTMLElement>('.block')!;
+    const scene = loader.querySelector<HTMLElement>('.block-scene')!;
+    const slabs = loader.querySelectorAll<HTMLElement>('.slab');
+    const bar = loader.querySelector<HTMLElement>('.loader-progress')!;
+    const labels = loader.querySelectorAll<HTMLElement>('.loader-count');
+    const percent = loader.querySelector<HTMLElement>('.loader-count-end')!;
+    const dots = loader.querySelectorAll<HTMLElement>('.loader-dot');
+
+    const assets = [
+      ...[...document.querySelectorAll<HTMLImageElement>('img[data-loader-asset]')].map(waitForImage),
+      document.fonts.ready.then(() => undefined),
+    ];
+    const progress = { loaded: 0 };
+    assets.forEach((p) => p.then(() => (progress.loaded += 1 / assets.length)));
+
+    const EASE = 'loader';
+    CustomEase.create(EASE, '0.76, 0, 0.24, 1');
+    const HALF = 0.65;
+    const CYCLE = HALF * 2;
+    const STEPS = 3;
+    const SLIDE = 16;
+
+    const entrance = gsap
+      .timeline()
+      .fromTo(slabs, { y: -36 }, { y: 0, duration: 0.7, ease: 'ae-out', stagger: { each: 0.09, from: 'end' } }, 0)
+      .to(loader.querySelectorAll('.slab .face'), { opacity: 1, duration: 0.3, ease: 'power1.out', stagger: (i) => (2 - Math.floor(i / 3)) * 0.09 }, 0);
+
+    gsap.set(dots, { opacity: 0 });
+    function renderCount() {
+      percent.textContent = `${Math.round(Number(gsap.getProperty(bar, 'scaleX')) * 100)}%`;
+    }
+
+    function cycle(step: number, dir: 1 | -1): Promise<void> {
+      const target = Math.min((step + 1) / STEPS, progress.loaded >= 0.999 ? 1 : 0.9);
+      return new Promise<void>((resolve) => {
+        gsap
+          .timeline({ onComplete: resolve })
+          .to(slabs, {
+            y: (i) => (i - 1) * 12,
+            x: (i) => (i === (dir === 1 ? 0 : 2) ? SLIDE : 0),
+            z: (i) => (i === (dir === 1 ? 2 : 0) ? SLIDE : 0),
+            duration: HALF,
+            ease: EASE,
+          }, 0)
+          .to(slabs, { y: 0, x: 0, z: 0, duration: HALF, ease: EASE }, HALF)
+          .fromTo(dots, { opacity: 0, y: 3 }, { opacity: 1, y: 0, duration: HALF * 0.6, ease: EASE, stagger: HALF * 0.2 }, 0)
+          .to(dots, { opacity: 0, duration: HALF * 0.5, ease: EASE }, HALF * 1.5)
+          .to(bar, { scaleX: target, duration: CYCLE, ease: EASE, onUpdate: renderCount }, 0);
+      }).then(() => {
+        const finished = progress.loaded >= 0.999 && step + 1 >= STEPS;
+        return finished ? undefined : cycle(step + 1, dir === 1 ? -1 : 1);
+      });
+    }
+
+    entrance.then(() => cycle(0, 1)).then(() => {
+      gsap
+        .timeline({ onComplete: done })
+        .to(loader.querySelectorAll('.block-face, .solid'), { opacity: 1, duration: 0.5, ease: EASE })
+        .set(slabs, { autoAlpha: 0 })
+        .to([loader.querySelector('.loader-track'), ...labels], { opacity: 0, duration: 0.4, ease: EASE }, '+=0.15')
+        .to(block, { '--rx': '0deg', '--ry': '0deg', duration: 0.8, ease: EASE }, '<')
+        .to(scene, { scale: 0.6, y: 24, opacity: 0, duration: 0.7, ease: EASE })
+        .to(loader, { autoAlpha: 0, duration: 0.6, ease: EASE }, '<0.2')
+        .add(markLoaderDone, '<');
+    });
+  }
+</script>
