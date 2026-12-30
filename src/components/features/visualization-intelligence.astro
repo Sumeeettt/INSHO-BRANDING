@@ -1,0 +1,51 @@
+---
+import { views } from '../../data/features';
+import { Sun, Moon } from 'lucide-react';
+const photos = [
+  ...views.slice(0, 3).map((view, i) => ({ ...view, src: `/images/features/visualization-intelligence-${i}.webp` })),
+  { label: 'Floral & Styling', alt: 'Blue hydrangeas and white blossoms', width: 330, height: 330, src: '/images/features/visualization-floral.jpg' },
+];
+---
+<section id="visualization-intelligence" aria-labelledby="feature-views" data-motion-section>
+  <header class="feature-heading">
+    <p class="feature-label">Visualization Intelligence</p>
+    <h2 id="feature-views" data-motion-heading>See the whole <em>picture.</em></h2>
+  </header>
+  <div class="feature-views" data-motion-group>
+    <div class="visualization-details">
+      {photos.map(({ src, label, alt, width, height }) => (
+        <figure data-motion-item>
+          <div class="visualization-frame">
+            <img {src} {width} {height} {alt} loading="lazy" />
+          </div>
+          <figcaption>{label}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <figure class="visualization-ambience" data-motion-item>
+      <div class="visualization-frame">
+        {views.slice(3).map(({ label, alt, width, height }, i) => (
+          <img src={`/images/features/visualization-intelligence-${i + 3}.webp`}
+            {width} {height} {alt} loading="lazy" data-ambience={label} hidden={i !== 0} />
+        ))}
+        <div class="ambience-toggle" role="group" aria-label="Ambience view">
+          <button type="button" data-ambience-option="Day" aria-pressed="true"><Sun size={15} aria-hidden="true" /> Day</button>
+          <button type="button" data-ambience-option="Night" aria-pressed="false"><Moon size={15} aria-hidden="true" /> Night</button>
+        </div>
+      </div>
+      <figcaption>Ambience View</figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const ambience = document.querySelector('.visualization-ambience');
+  if (ambience) {
+    const images = ambience.querySelectorAll<HTMLImageElement>('[data-ambience]');
+    const buttons = ambience.querySelectorAll<HTMLButtonElement>('[data-ambience-option]');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      images.forEach((image) => { image.hidden = image.dataset.ambience !== button.dataset.ambienceOption; });
+      buttons.forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
+    }));
+  }
+</script>

@@ -1,0 +1,9 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<g class="craft-connection" data-connector={id}>
+  <path data-connector-path d="M0 0" />
+  <circle class="craft-node" data-node-start r="3" cx="0" cy="0" />
+  <circle class="craft-node" data-node-end r="3" cx="0" cy="0" />
+</g>

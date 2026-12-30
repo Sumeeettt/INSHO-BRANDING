@@ -1,0 +1,75 @@
+---
+import { categories } from '../../data/showcase';
+import { enquiryTypes } from '../../data/contact';
+import Attachments from './contact-attachments.astro';
+
+const fields = [
+  { name: 'name', label: 'Full Name', type: 'text', autocomplete: 'name', required: true },
+  { name: 'email', label: 'Email Address', type: 'email', autocomplete: 'email', required: true },
+] as const;
+const eventFields = [
+  ['eventName', 'Event Name'], ['eventTheme', 'Event Theme / Concept'],
+] as const;
+---
+<section class="contact-enquiry" id="enquiry" aria-labelledby="enquiry-title" data-motion-section>
+  <h2 id="enquiry-title" data-motion-heading>Tell us about your project.</h2>
+  <p class="contact-intro">Share your event and what you need designed.</p>
+  <form id="contact-enquiry-form" method="post" novalidate>
+    <div class="contact-personal">
+      <h3>Your contact details</h3>
+
+      <div class="contact-fields" data-motion-group>
+        {fields.map(({ name, label, type, autocomplete, required }) => (
+          <div class="contact-field">
+            <label for={`contact-${name}`}>{label} <small>{required ? '(required)' : '(optional)'}</small></label>
+            <input id={`contact-${name}`} {name} {type} {autocomplete} {required}
+              aria-describedby={required ? `contact-${name}-error` : undefined} />
+            {required && <p class="contact-error" id={`contact-${name}-error`}></p>}
+          </div>
+        ))}
+      </div>
+      <h3>About your event</h3>
+      {eventFields.map(([name, label]) => <div class="contact-field">
+        <label for={`contact-${name}`}>{label} {name === 'eventName' && <small>(required)</small>}</label>
+        <input id={`contact-${name}`} name={name} required={name === 'eventName'} />
+      </div>)}
+      <div class="contact-field"><label for="contact-setting">Indoor / Outdoor</label><select id="contact-setting" name="setting"><option value="">— Select —</option><option>Indoor</option><option>Outdoor</option><option>Both</option></select></div>
+    </div>
+    <div class="contact-details">
+      <h3>📋 Event Creative Brief</h3>
+      <div class="contact-event-row">
+        <div class="contact-field"><label for="contact-date">Event Date</label><input id="contact-date" type="date" name="eventDate" /></div>
+        <div class="contact-field"><label for="contact-type">Type of Event</label><select id="contact-type" name="eventType"><option value="">— Select —</option><option>Personal</option><option>Corporate</option><option>Public</option><option>Community</option></select></div>
+        <div class="contact-field"><label for="contact-time">Day / Night Event</label><select id="contact-time" name="eventTime"><option value="">— Select —</option><option>Day</option><option>Night</option><option>Both</option></select></div>
+      </div>
+      <fieldset class="contact-scope"><legend>INSHO project scope</legend><div class="contact-scope-grid">
+        <div class="contact-field"><label for="contact-category">Event Category</label><select id="contact-category" name="eventCategory"><option value="">Select category</option>{categories.slice(1).map(([label, value]) => <option value={value}>{label}</option>)}</select></div>
+        <div class="contact-field"><label for="contact-format">Event Format / Sub-event</label><select id="contact-format" name="eventFormat"><option value="">Select event format</option>{['Ceremony', 'Reception', 'Conference', 'Exhibition', 'Launch', 'Performance', 'Festival', 'Workshop', 'Dinner', 'Other'].map(label => <option>{label}</option>)}</select></div>
+        <div class="contact-field"><label for="contact-delivery">Delivery Approach</label><select id="contact-delivery" name="deliveryApproach"><option>Custom Crafted</option><option>Design Consultation</option><option>Design & Production Documentation</option><option>End-to-End Design Support</option></select></div>
+        <div class="contact-field"><label for="contact-division">Primary Service Division <small>(optional)</small></label><select id="contact-division" name="enquiryTypes"><option value="">No single primary division</option>{enquiryTypes.map(({id, label}) => <option value={id}>{label}</option>)}</select></div>
+      </div></fieldset>
+      <div class="contact-resend"><p><strong>Already have a brief?</strong> Enter your email and we’ll find it.</p><div><input type="email" aria-label="Email for brief link" placeholder="your@email.com" /><button type="button" disabled>Resend my link</button></div><p class="contact-hint">Brief recovery will be available when email delivery is connected.</p></div>
+      <div class="contact-field" data-motion-item>
+        <label for="contact-message">Tell us about your requirement <small>(required)</small></label>
+        <textarea id="contact-message" name="message" rows="5" required aria-describedby="contact-message-error"></textarea>
+        <p class="contact-error" id="contact-message-error"></p>
+      </div>
+      <Attachments />
+      <div class="contact-form-action" data-motion-cta>
+        <button type="submit" class="contact-submit" disabled aria-describedby="contact-preview">Continue to creative brief →</button>
+        <p class="contact-hint" id="contact-preview">Form preview. Submission and unique return links are not connected yet.</p>
+        <p class="contact-status" role="status"></p>
+      </div>
+    </div>
+  </form>
+  <div class="contact-closing">
+    <h2>From your first idea to the final detail.</h2>
+    <p>Share a brief · Discuss your requirements · Start a project</p>
+  </div>
+</section>
+
+<script>
+  import { setupContactForm } from '../../lib/contact-form';
+  const form = document.querySelector<HTMLFormElement>('#contact-enquiry-form');
+  if (form) setupContactForm(form);
+</script>

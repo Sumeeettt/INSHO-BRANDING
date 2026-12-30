@@ -1,0 +1,12 @@
+---
+import Artwork from './artwork.astro';
+import { enquiryUrl } from '../../data/contact';
+---
+<section id="showcase-close" class="showcase-scene" aria-labelledby="showcase-close-title" data-motion-section>
+  <div class="showcase-copy">
+    <h2 id="showcase-close-title" data-motion-heading>Every vision<br /> begins somewhere.</h2>
+    <a class="showcase-cta showcase-label" href={enquiryUrl} data-motion-cta>Share your event brief</a>
+  </div>
+  <Artwork name="showcase-closing" sizes="(max-width: 720px) 100vw, 85vw"
+    alt="A series of white floral archways framed by blue hydrangeas and white blossoms" />
+</section>

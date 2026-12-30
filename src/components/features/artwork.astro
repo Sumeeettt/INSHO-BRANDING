@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  sizes?: string;
+  priority?: boolean;
+}
+const { name, alt, width = 1672, height = 941, sizes = '100vw', priority = false } = Astro.props;
+const path = `/images/features/${name}`;
+---
+<div class="feature-art" data-motion-visual>
+  <img src={path + '.webp'} srcset={`${path}-900.webp 900w, ${path}.webp ${width}w`}
+    {sizes} {alt} {width} {height} loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined} />
+</div>

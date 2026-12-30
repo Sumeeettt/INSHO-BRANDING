@@ -1,0 +1,17 @@
+---
+import CraftsmanImage from './craftsman-image.astro';
+import CraftsmanIcon from './craftsman-icon.astro';
+import type { craftsmanCards } from '../../../data/craftsman';
+interface Props { card: (typeof craftsmanCards)[number] }
+const { card } = Astro.props;
+---
+<article class={`craft-reveal craft-reveal--${card.side}`} data-craft-card data-connection={card.id}
+  data-side={card.side} data-row={card.row} style={`--card-row: ${card.row}`} aria-labelledby={`craft-${card.id}`}>
+  <div class="craft-card craft-edge" tabindex="0">
+    <div class="craft-label">
+      <CraftsmanIcon kind={card.icon} />
+      <h3 id={`craft-${card.id}`}>{card.label}</h3>
+    </div>
+    <div class="craft-card-media"><CraftsmanImage crop={card.crop} alt={card.alt} /></div>
+  </div>
+</article>

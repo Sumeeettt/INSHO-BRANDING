@@ -1,0 +1,19 @@
+---
+interface Props {
+  name: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  sizes?: string;
+  priority?: boolean;
+  responsive?: boolean;
+}
+const { name, alt, width = 1672, height = 941, sizes = '100vw', priority = false, responsive = true } = Astro.props;
+const path = `/images/showcase/${name}`;
+---
+<div class="showcase-art" data-motion-visual>
+  <img src={path + '.webp'} srcset={responsive ? `${path}-900.webp 900w, ${path}.webp ${width}w` : undefined}
+    sizes={responsive ? sizes : undefined} {alt} {width} {height}
+    loading={priority ? 'eager' : 'lazy'} decoding={priority ? 'auto' : 'async'}
+    fetchpriority={priority ? 'high' : undefined} />
+</div>

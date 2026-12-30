@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import Hero from '../components/contact/contact-hero.astro';
+import Enquiry from '../components/contact/contact-enquiry-form.astro';
+import '../styles/contact.css';
+
+const canonical = new URL('/contact/', Astro.site ?? 'https://insho-branding.pages.dev');
+const description = 'Connect with INSHO for event design, AI-assisted design intelligence, premium invitations, production documentation, corporate experiences and industry collaborations.';
+---
+<BaseLayout title="Contact" {description}>
+  <Fragment slot="head">
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:title" content="Contact | Insho by Pavonine" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/images/contact/contact-hero.webp', canonical).href} />
+    <meta property="og:image:alt" content="Architectural event sketch beside powder-blue hydrangeas" />
+  </Fragment>
+  <div class="contact">
+    <Hero />
+    <Enquiry />
+  </div>
+</BaseLayout>

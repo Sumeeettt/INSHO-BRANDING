@@ -1,0 +1,19 @@
+---
+import { Carousel_002 } from '../skiper/skiper48';
+import { approvals } from '../../data/features';
+---
+<section id="approval-intelligence" aria-labelledby="feature-approval" data-motion-section>
+  <header class="feature-heading">
+    <p class="feature-label">Approval Intelligence</p>
+    <h2 id="feature-approval" data-motion-heading>Every change, accounted for.</h2>
+  </header>
+  <Carousel_002 client:load images={approvals} showNavigation showPagination loop />
+  <img class="approval-white-strip" alt="" width="640" height="24"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='24'%3E%3Crect width='640' height='24' fill='white'/%3E%3C/svg%3E" />
+  <p class="carousel-attribution" hidden><a href="https://podie.dev/components/skiper--skiper48">Carousel by Skiper UI</a></p>
+</section>
+
+<style>
+  .approval-white-strip { width: min(100%, 40rem); height: 1.5rem; margin-inline: auto; }
+  .carousel-attribution[hidden] { display: none !important; }
+</style>

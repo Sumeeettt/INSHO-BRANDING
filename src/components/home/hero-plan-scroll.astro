@@ -13,7 +13,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <div class="copy">
       <h1 class="title">
-        <span class="title-line">One Vision</span>
+        <span class="title-line">One vision</span>
       </h1>
       <p class="kicker">Complete event design intelligence</p>
       <span class="rule" aria-hidden="true"></span>
@@ -75,7 +75,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .wordmark {
     position: absolute;
-    left: var(--gutter);
+    left: var(--header-inset);
     top: max(21svh, 8rem);
     margin: 0;
     writing-mode: vertical-rl;
@@ -92,18 +92,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .copy {
     position: absolute;
-    left: calc(var(--gutter) + clamp(4.5rem, 12vw, 14rem));
+    left: calc(var(--header-inset) + clamp(4.5rem, 12vw, 14rem));
+    right: var(--header-inset);
     top: max(19svh, 7rem);
     max-width: 34rem;
   }
   .title {
     margin: 0;
     font-family: var(--font);
-    font-weight: 200;
-    font-size: clamp(2.75rem, 5.2vw, 5.5rem);
-    line-height: 1;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-weight: 300;
+    letter-spacing: -0.045em;
   }
   .title-line {
     display: inline-block;
@@ -111,8 +109,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .kicker {
     margin: 1.1rem 0 0 5.5rem;
     font-size: clamp(0.8rem, 1.15vw, 1.1rem);
-    font-weight: 400;
-    letter-spacing: 0.12em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
   .rule {
@@ -127,9 +125,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     max-width: 22rem;
     margin: 2.6rem 0 0 2rem;
     font-size: clamp(1.05rem, 1.25vw, 1.3rem);
-    font-weight: 400;
-    line-height: 1.5;
-    letter-spacing: 0.03em;
+    font-weight: 300;
+    line-height: 1.45;
     color: rgb(var(--color-deep-rgb) / 0.8);
   }
   .art {
@@ -179,7 +176,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .has-marks .marks-copy {
     display: block;
     position: absolute;
-    left: var(--gutter);
+    left: var(--header-inset);
     top: max(17svh, 6.5rem);
     width: min(36rem, 40vw);
     height: 14rem;
@@ -188,7 +185,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     list-style: none;
   }
   .has-marks .marks-list {
-    right: var(--gutter);
+    right: var(--header-inset);
     bottom: max(15svh, 5.5rem);
     width: auto;
     height: auto;
@@ -196,7 +193,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .has-marks .marks-outro {
     top: auto;
     bottom: max(10svh, 3rem);
-    right: var(--gutter);
+    right: var(--header-inset);
     width: auto;
     height: auto;
   }
@@ -207,7 +204,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .has-marks .outro-item .mark-title {
     margin: 0;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
   .has-marks .mark-item {
     position: absolute;
@@ -235,18 +232,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .mark-title {
     margin-top: 0.9rem;
-    font-weight: 200;
+    font-weight: 300;
     font-size: clamp(2.4rem, 4vw, 4.2rem);
     line-height: 1;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: -0.045em;
   }
   .mark-line {
     margin-top: 0.9rem;
     font-size: clamp(1rem, 1.2vw, 1.25rem);
-    font-weight: 400;
-    letter-spacing: 0.03em;
-    line-height: 1.5;
+    font-weight: 200;
+    line-height: 1.45;
     color: rgb(var(--color-deep-rgb) / 0.82);
   }
   .mark-details {
@@ -258,7 +253,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .hero-plan.has-marks {
-    height: 900vh;
+    height: 740vh;
   }
   .hero-plan.marks-static {
     height: auto;
@@ -273,7 +268,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2.5rem 3rem;
     margin: 100svh 0 0;
-    padding: 4rem var(--gutter) 2rem;
+    padding: 4rem var(--header-inset) 2rem;
     list-style: none;
   }
   .marks-static .marks-outro {
@@ -285,13 +280,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   @media (max-width: 900px) {
     .wordmark {
-      left: 1.25rem;
+      left: var(--header-inset);
       top: 13svh;
       font-size: 3rem;
     }
     .copy {
-      left: 5.5rem;
-      right: 1.25rem;
+      left: calc(var(--header-inset) + 4.25rem);
+      right: var(--header-inset);
       top: 14svh;
     }
     .kicker {
@@ -436,7 +431,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
       wash.style.setProperty('--rx', `${(light.rx / planSize.width / (1 + 2 * WASH_SPARE)) * 100}%`);
       wash.style.setProperty('--ry', `${(light.ry / planSize.height / (1 + 2 * WASH_SPARE)) * 100}%`);
     };
-    const lightTo = (i: number) => ({ x: heroMarks[i].x, y: heroMarks[i].y, rx: heroMarks[i].rx, ry: heroMarks[i].ry });
+    const lightTo = (i: number) => {
+      const { x, y, rx, ry } = heroMarks[i];
+      return { x, y, rx: rx * 1.4, ry: ry * 1.4 };
+    };
 
     function scroll() {
       const centreShift = (axis: 'x' | 'y') => () => {
@@ -478,6 +476,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       tl.to([...copy, rule, wordmark], { y: -24, autoAlpha: 0, duration: 0.4, ease: 'power1.inOut', stagger: 0.04 }, GROW - 0.45)
         .to(art, { x: centreShift('x'), y: centreShift('y'), scale: 1.12, duration: GROW, ease: 'power1.inOut' }, 0)
         .to(light, { wash: 1, duration: TRANS, ease: 'power2.inOut', onUpdate: paintLight }, beat(0));
+
       tl.to(art, { scale: 1.2, duration: CLOSE - GROW, ease: 'none' }, GROW);
 
       heroMarks.forEach((_, i) => {

@@ -1,0 +1,8 @@
+Card swipe carousel
+Author/source: Skiper UI
+Original source: https://skiper-ui.com/r/skiper48.json
+Published at: https://skiper-ui.com/v1/skiper48
+
+PODIE distributes this component under the separate permission confirmed by its operator on 2026-10-01. This notice records PODIE's distribution basis and does not grant additional rights beyond the author's applicable terms. Original attribution, source comments and third-party notices are retained.
+Skiper UI attribution is retained. Image credits in the original source apply to the included demo assets.
+Upstream usage information: https://skiper-ui.com/docs/quick-start

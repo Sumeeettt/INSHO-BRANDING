@@ -1,0 +1,152 @@
+---
+import ClientLogoWall from '../components/client-tally/client-logo-wall';
+import handshake from '../assets/clients/handshake.png?url';
+import BaseLayout from '../layouts/base-layout.astro';
+
+const description = 'Explore the clients and collaborations of Insho by Pavonine.';
+---
+
+<BaseLayout title="Client Tally" {description}>
+  <section class="client-tally" aria-labelledby="client-tally-title">
+    <header class="client-tally-heading">
+      <div>
+        <p class="client-tally-byline">By Pavonine</p>
+        <h1 id="client-tally-title">Client Tally</h1>
+        <p class="client-tally-intro">A selection of the brands and teams we’ve worked with.</p>
+      </div>
+      <img class="client-tally-art" src={handshake} alt="Two business partners shaking hands across blue platforms." width="1086" height="1448" />
+    </header>
+    <ClientLogoWall client:load />
+    <a class="client-tally-cta" href="/showcase/">
+      Showcase
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .client-tally {
+    --client-tally-top: clamp(8rem, 16vh, 12rem);
+    display: grid;
+    justify-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: var(--client-tally-top) var(--header-inset) clamp(3.5rem, 9vh, 7rem);
+    color: var(--color-deep);
+    background: radial-gradient(ellipse at 92% 12%, var(--color-ice), transparent 52%), var(--color-white);
+    text-align: center;
+  }
+
+  .client-tally-heading {
+    width: 100%;
+    padding-inline: max(0rem, calc(1.25rem - var(--header-inset)));
+    text-align: left;
+    display: grid;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .client-tally-art {
+    --client-art-height: clamp(16rem, 65vw, 25rem);
+    justify-self: center;
+    display: block;
+    width: min(100%, calc(var(--client-art-height) * 1086 / 1448));
+    height: auto;
+    --art-edge-fade: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    -webkit-mask-image: var(--art-edge-fade);
+    mask-image: var(--art-edge-fade);
+  }
+
+  @media (min-width: 48rem) {
+    .client-tally-heading {
+      justify-self: start;
+      width: calc(100% + var(--header-inset));
+      margin-top: calc(-1 * var(--client-tally-top));
+      padding-inline-end: 0;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    }
+
+    .client-tally-heading > div { padding-top: var(--client-tally-top); }
+
+    .client-tally-art {
+      --client-art-height: clamp(22rem, 70svh, 48rem);
+      align-self: start;
+      justify-self: end;
+    }
+  }
+
+  .client-tally-byline {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 clamp(1.25rem, 2.7vw, 3.5rem);
+    font-size: clamp(0.7rem, 0.85vw, 1rem);
+    font-weight: 650;
+    letter-spacing: 0.23em;
+    text-transform: uppercase;
+  }
+
+  .client-tally-byline::after,
+  .client-tally-intro::after {
+    content: '';
+    display: block;
+    width: clamp(2rem, 4vw, 3.75rem);
+    height: 2px;
+    background: var(--color-script-blue);
+  }
+
+  .client-tally h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 5.7vw, 7.25rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+
+  .client-tally-intro {
+    max-width: 29ch;
+    margin: 0.9em 0 0;
+    font-size: clamp(1.1rem, 2vw, 2.5rem);
+    line-height: 1.4;
+  }
+
+  .client-tally-intro::after {
+    margin-top: 1em;
+  }
+
+  .client-tally-cta {
+    display: inline-flex;
+    gap: 1rem;
+    align-items: center;
+    min-height: 3rem;
+    margin-top: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgb(var(--color-deep-rgb) / 0.12);
+    background: var(--color-ice);
+    color: var(--color-navy);
+    box-shadow: 0 3px 10px rgb(var(--color-deep-rgb) / 0.08);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .client-tally-cta svg {
+    color: var(--color-navy);
+  }
+
+  .client-tally-cta:hover {
+    background: var(--color-cyan);
+    box-shadow: 0 5px 14px rgb(var(--color-deep-rgb) / 0.14);
+  }
+
+  .client-tally-cta:focus-visible {
+    outline: 2px solid var(--color-script-blue);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .client-tally-cta { transition: none; }
+  }
+</style>

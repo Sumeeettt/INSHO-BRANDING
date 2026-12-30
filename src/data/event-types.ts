@@ -4,6 +4,7 @@ export interface EventType {
   title: [string, string];
   body: string;
   line: string;
+  modelUrl?: string;
   image: {
     base: string;
     width: number;

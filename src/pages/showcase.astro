@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import Hero from '../components/showcase/showcase-hero.astro';
+import Wedding from '../components/showcase/showcase-wedding.astro';
+import Corporate from '../components/showcase/showcase-corporate.astro';
+import Conference from '../components/showcase/showcase-conference.astro';
+import Hospitality from '../components/showcase/showcase-hospitality.astro';
+import Collateral from '../components/showcase/showcase-collateral.astro';
+import Journey from '../components/showcase/showcase-design-journey.astro';
+import Closing from '../components/showcase/showcase-closing.astro';
+import { showcaseDetails } from '../data/showcase-details';
+import { categories } from '../data/showcase';
+import '../styles/showcase.css';
+
+const canonical = 'https://insho-branding.pages.dev/showcase/';
+const description = "Explore INSHO's event design concepts across weddings, corporate experiences, conferences, hospitality, live entertainment, lifestyle experiences and community celebrations, from creative direction to detailed visualization.";
+const categoryBriefs = {
+  'lifestyle-experiential-entertainment': 'Experiences that bring people together.',
+  'private-cultural-community': 'Celebrations with meaning.',
+};
+---
+<BaseLayout title="Showcase" {description}>
+  <Fragment slot="head">
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Showcase | Insho by Pavonine" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/showcase/showcase-hero.webp', canonical).href} />
+    <meta property="og:image:alt" content="A wedding stage concept with blue hydrangeas and its architectural sketch" />
+  </Fragment>
+  <div class="showcase">
+    <Hero />
+    <nav class="showcase-categories" aria-label="Showcase categories">
+      {categories.map(([label, target], index) => <a class="showcase-label" href={index === 0 ? `#${target}` : `/showcase/${target}/`} aria-current={index === 0 ? 'true' : undefined}>{label}</a>)}
+    </nav>
+    <div id="showcase-collection">
+      <Wedding />
+      <Corporate />
+      <Conference />
+      <Hospitality />
+      <Collateral />
+      {(['lifestyle-experiential-entertainment', 'private-cultural-community'] as const).map(category => {
+        const detail = showcaseDetails[category];
+        return (
+          <section id={category} class="showcase-video-section" aria-labelledby={`${category}-title`}>
+            <header class="showcase-heading">
+              <p class="showcase-label">{detail.title}</p>
+              <h2 id={`${category}-title`} data-motion-heading>{categoryBriefs[category]}</h2>
+            </header>
+            <a href={`/showcase/${category}/`} class="showcase-view-more showcase-label">Explore this category</a>
+            <div class="showcase-split-stage">
+              <img src={`/images/showcase/${detail.mediaCategory}/category.webp`} width="1672" height="941" alt={`Design inspiration for ${detail.title.toLowerCase()}`} loading="lazy" />
+            </div>
+          </section>
+        );
+      })}
+      <Journey />
+    </div>
+    <Closing />
+  </div>
+</BaseLayout>

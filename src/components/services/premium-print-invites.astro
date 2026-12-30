@@ -1,0 +1,68 @@
+---
+import ServiceDrum from '../common/service-drum.astro';
+import { printServices } from '../../data/services';
+---
+<section id="premium-print-invites" data-motion-section>
+  <header>
+    <p class="label">Premium Print Invites</p>
+    <h2 data-motion-heading>One identity. Every little detail.</h2>
+  </header>
+  <figure class="artwork print-artwork" data-motion-image>
+    <div class="print-images">
+      {printServices.map((service, index) => (
+        <div class:list={['print-slide', { 'print-slide--menu': service.crop === 'menu' }]}
+          data-print-slide data-active={index === 0 ? '' : undefined} aria-hidden={index !== 0 ? 'true' : 'false'}>
+          <img src={service.image} width="1451" height="1084" alt={service.alt} loading="lazy" decoding="async" />
+        </div>
+      ))}
+    </div>
+    <figcaption class="visually-hidden" data-print-caption>{printServices[0].name}</figcaption>
+  </figure>
+  <ServiceDrum items={printServices} label="Invitation & collateral formats"
+    labelId="print-formats-label" embedded />
+</section>
+
+<style>
+  .print-images {
+    display: grid;
+    aspect-ratio: 1451 / 1084;
+    overflow: hidden;
+  }
+  .print-slide {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+  .print-slide[data-active] { opacity: 1; }
+  .print-slide img { width: 100%; height: 100%; object-fit: contain; }
+  .print-slide--menu img { transform: scale(2.4) translate(-11%, 8%); }
+  @media (prefers-reduced-motion: reduce) {
+    .print-slide { transition: none; }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('#premium-print-invites');
+  if (section) {
+    const slides = [...section.querySelectorAll<HTMLElement>('[data-print-slide]')];
+    const caption = section.querySelector<HTMLElement>('[data-print-caption]')!;
+    const drum = section.querySelector<HTMLElement>('.enables')!;
+    const show = (index: number, name?: string) => {
+      slides.forEach((slide, i) => {
+        slide.toggleAttribute('data-active', i === index);
+        slide.setAttribute('aria-hidden', String(i !== index));
+      });
+      if (name) caption.textContent = name;
+    };
+    section.addEventListener('servicechange', event => {
+      if (event.target !== drum) return;
+      const { index, name } = (event as CustomEvent<{ index: number; name: string }>).detail;
+      show(index, name);
+    });
+    show(Number(drum.dataset.activeIndex || 0));
+  }
+</script>

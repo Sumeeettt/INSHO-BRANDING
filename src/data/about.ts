@@ -4,16 +4,7 @@ export const aboutMeta = {
     'Insho by Pavonine is an event design intelligence studio, turning briefs and references into designs, visuals and documents that planners, clients and production teams can work from.',
 };
 
-export const aboutSections = [
-  { id: 'who', label: 'Who we are' },
-  { id: 'problem', label: 'The problem' },
-  { id: 'why', label: 'Why Insho exists' },
-  { id: 'principles', label: 'Principles' },
-  { id: 'close', label: 'Begin' },
-];
-
 export const aboutOpening = {
-  eyebrow: 'About Insho · Pavonine Studio',
   titleLead: 'We design the',
   titleWord: 'impression',
   titleTail: 'an event leaves behind.',
@@ -30,7 +21,6 @@ export const aboutIdea = {
   title: 'One idea. Carried whole.',
   text: 'Insho takes an event from brief to build in one design. The look, the layout and every detail stay together, so each team works from the same picture. Nothing is retold, and nothing is lost along the way.',
   close: 'One vision. Read the same in every hand.',
-  roles: ['Planner', 'Designer', 'Client', 'Venue', 'Production', 'Fabrication', 'Technical', 'VJ / Content', 'Print', 'Vendors'],
 };
 
 export const aboutPrinciples = [

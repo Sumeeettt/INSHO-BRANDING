@@ -1,0 +1,29 @@
+---
+import { workflow } from '../../data/features';
+---
+<section id="no-prompt-dependency" aria-labelledby="feature-workflow" data-motion-section>
+  <header class="feature-heading">
+    <p class="feature-label">No Prompt-Writing Dependency</p>
+    <h2 id="feature-workflow" data-motion-heading>Begin with <em>what you have.</em></h2>
+  </header>
+  <figure class="feature-workflow">
+    <div class="feature-art" data-motion-visual>
+      <img src="/images/features/framed-workflow.jpg"
+        srcset="/images/features/framed-workflow-900.jpg 900w, /images/features/framed-workflow.jpg 1672w"
+        sizes="85vw" width="1672" height="941" loading="lazy" decoding="async"
+        alt="Four framed stages show a hydrangea reference, a written brief, a blue fabric and floral moodboard, and the resulting illuminated event stage." />
+    </div>
+    <div class="workflow-progress" aria-hidden="true">
+      {[0, 26.8, 54, 100].map((position, index) => (
+        <span style={`--step: ${position}%`}>
+          {Array.from({ length: index + 1 }, (_, tick) => <i style={`--tick: ${tick}`}></i>)}
+        </span>
+      ))}
+    </div>
+    <figcaption class="visually-hidden">
+      <ol class="feature-captions feature-label" data-motion-caption>
+        {workflow.map(label => <li>{label}</li>)}
+      </ol>
+    </figcaption>
+  </figure>
+</section>

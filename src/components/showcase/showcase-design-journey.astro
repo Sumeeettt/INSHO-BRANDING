@@ -1,0 +1,130 @@
+---
+import Artwork from './artwork.astro';
+import { journey } from '../../data/showcase';
+
+const defaultIndex = 0;
+---
+<section id="design-journey" aria-labelledby="journey-title" data-motion-section>
+  <header class="showcase-heading">
+    <h2 id="journey-title" data-motion-heading>From the first sketch to the final experience.</h2>
+  </header>
+  <ol class="showcase-journey" data-motion-group>
+    {journey.map(([label, alt], index) => (
+      <li class:list={{ 'is-active': index === defaultIndex }} data-motion-item>
+        <figure>
+          <Artwork name={`journey-${index + 1}`} {alt} width={1254} height={1254} responsive={false} />
+          <figcaption class="showcase-label" data-motion-caption>{label}</figcaption>
+        </figure>
+        <button type="button" aria-label={label} aria-pressed={index === defaultIndex ? 'true' : 'false'}></button>
+      </li>
+    ))}
+  </ol>
+  <button type="button" class="journey-playback glass-icon" aria-label="Pause journey autoplay" hidden>
+    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path class="pause-icon" d="M7 5v10m6-10v10" />
+      <path class="play-icon" d="m7 5 8 5-8 5z" />
+    </svg>
+  </button>
+</section>
+
+<style>
+  .journey-playback:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0.65rem auto 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .journey-playback svg {
+    width: 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .journey-playback .play-icon,
+  .journey-playback.is-paused .pause-icon { display: none; }
+  .journey-playback.is-paused .play-icon { display: block; }
+  .journey-playback:focus-visible {
+    outline: 2px solid var(--color-script-blue);
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  const gallery = document.querySelector<HTMLOListElement>('.showcase-journey');
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.showcase-journey li'));
+  const playback = document.querySelector<HTMLButtonElement>('.journey-playback');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0;
+  let inView = false;
+  let paused = false;
+  let timer: number | undefined;
+
+  function schedule() {
+    window.clearTimeout(timer);
+    if (!inView || paused || reducedMotion.matches || document.hidden || gallery?.matches(':focus-within')) return;
+    timer = window.setTimeout(() => {
+      select((active + 1) % panels.length);
+      schedule();
+    }, 2400);
+  }
+
+  function select(index: number) {
+    if (active === index) return;
+    panels[active]?.classList.remove('is-active');
+    panels[active]?.querySelector('button')?.setAttribute('aria-pressed', 'false');
+    panels[index].classList.add('is-active');
+    panels[index].querySelector('button')?.setAttribute('aria-pressed', 'true');
+    active = index;
+  }
+
+  if (gallery && playback && panels.length > 1) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    });
+    observer.observe(gallery);
+
+    playback.addEventListener('click', () => {
+      paused = !paused;
+      playback.classList.toggle('is-paused', paused);
+      playback.setAttribute('aria-label', paused ? 'Play journey' : 'Pause journey autoplay');
+      schedule();
+    });
+
+    function updateMotion() {
+      playback!.hidden = reducedMotion.matches;
+      schedule();
+    }
+
+    reducedMotion.addEventListener('change', updateMotion);
+    document.addEventListener('visibilitychange', schedule);
+    gallery.addEventListener('focusin', schedule);
+    gallery.addEventListener('focusout', () => queueMicrotask(schedule));
+    updateMotion();
+  }
+
+  for (const [index, panel] of panels.entries()) {
+    const button = panel.querySelector('button')!;
+    panel.addEventListener('pointermove', event => {
+      if (event.pointerType === 'mouse') select(index);
+    });
+    button.addEventListener('click', () => {
+      select(index);
+      schedule();
+    });
+    button.addEventListener('focus', () => select(index));
+    button.addEventListener('keydown', event => {
+      const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+      const backward = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+      if (!forward && !backward) return;
+      event.preventDefault();
+      const next = (index + (forward ? 1 : -1) + panels.length) % panels.length;
+      panels[next].querySelector('button')?.focus();
+    });
+  }
+</script>

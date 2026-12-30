@@ -1,10 +1,14 @@
 ---
 import { navItems } from '../../data/navigation';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const activePath = path.startsWith('/showcase/') ? '/showcase' : path;
 ---
 <header class="site-header">
-  <a class="brand" href="/">Insho</a>
+  <a class="brand" href="/" aria-label="INSHŌ by Pavonine home">
+    <img src="/images/insho-wordmark.png" width="420" height="145" alt="" />
+  </a>
   <nav class="dock" aria-label="Main">
-    {navItems.map((item) => <a class="dock-item" href={item.href}>{item.label}</a>)}
+    {navItems.map((item) => <a class="dock-item" href={item.href} aria-current={activePath === (item.href.replace(/\/$/, '') || '/') ? 'page' : undefined}>{item.label}</a>)}
   </nav>
 </header>
 
@@ -16,15 +20,22 @@ import { navItems } from '../../data/navigation';
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--space-3) var(--gutter);
-    color: var(--color-white);
-    mix-blend-mode: difference;
+    padding: 0.5rem var(--header-inset);
+    color: var(--color-deep);
+    background: #fefefe;
     font-size: 0.75rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     transition: transform 0.6s var(--ease-out);
   }
   .site-header.is-away { transform: translateY(-100%); }
+  .brand {
+    flex: none;
+    padding-block: 0.35rem;
+    width: clamp(4.5rem, 8vw, 7.5rem);
+    mix-blend-mode: multiply;
+  }
+  .brand img { width: 100%; }
   a {
     color: inherit;
     text-decoration: none;
@@ -34,6 +45,7 @@ import { navItems } from '../../data/navigation';
     gap: clamp(1rem, 2.2vw, 2.25rem);
   }
   .dock-item {
+    white-space: nowrap;
     transform: scale(var(--scale, 1));
     transform-origin: top center;
     transition: transform 0.18s var(--ease-out);
@@ -41,10 +53,16 @@ import { navItems } from '../../data/navigation';
   .dock-item:focus-visible {
     --scale: 1.3;
   }
-  @media (max-width: 48rem) {
-    .dock {
-      display: none;
-    }
+  .dock-item[aria-current] { text-decoration: underline; text-underline-offset: 0.45em; }
+  .site-header:focus-within { transform: none; }
+  @media (max-width: 56rem) {
+    .site-header { gap: 0.6rem; font-size: 0.6875rem; letter-spacing: 0.07em; }
+    .dock { gap: clamp(0.3rem, 1.4vw, 1rem); flex-wrap: wrap; justify-content: flex-end; }
+    .dock-item { padding-block: 0.5rem; }
+  }
+  @media (max-width: 30rem) {
+    .site-header { gap: 0.5rem; font-size: 0.625rem; letter-spacing: 0.025em; }
+    .dock { gap: 0.38rem; }
   }
 </style>
 

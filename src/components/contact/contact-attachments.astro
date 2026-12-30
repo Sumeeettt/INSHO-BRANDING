@@ -1,0 +1,22 @@
+---
+import { attachmentExtensions, maxAttachments } from '../../data/contact';
+---
+<div class="contact-attachments" data-motion-item>
+  <label class="contact-attachment-label" for="contact-files">
+    <span class="contact-attachment-icon glass-icon" aria-hidden="true">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="m8 13 6.2-6.2a2.5 2.5 0 0 1 3.5 3.5l-8.2 8.2a4 4 0 0 1-5.7-5.7l8.4-8.4" />
+      </svg>
+    </span>
+    Attach brief or references (optional)
+  </label>
+  <input id="contact-files" type="file" multiple accept={attachmentExtensions.map(ext => '.' + ext).join(',')}
+    aria-describedby="contact-file-help contact-file-error" />
+  <p class="contact-hint" id="contact-file-help">JPG, PNG, WebP or PDF. Up to {maxAttachments} files, 10 MB each.</p>
+  <ul class="contact-file-list" aria-label="Selected attachments"></ul>
+  <p id="contact-file-error" class="contact-error" aria-live="polite"></p>
+</div>
+
+<style>
+  .contact-attachment-icon { display: grid; place-items: center; flex: none; width: 2rem; aspect-ratio: 1; --glass-radius: 0.55rem; }
+</style>

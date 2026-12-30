@@ -1,0 +1,16 @@
+---
+import type { CraftsmanIcon } from '../../../data/craftsman';
+interface Props { kind: CraftsmanIcon }
+const paths: Record<CraftsmanIcon, string[]> = {
+  layers: ['m3 7 9-5 9 5-9 5z', 'm3 12 9 5 9-5', 'm3 17 9 5 9-5'],
+  boxes: ['m12 2 5 3v6l-5 3-5-3V5z', 'm7 5 5 3 5-3M12 8v6', 'm7 11-5 3v6l5 3 5-3v-6', 'm2 14 5 3 5-3M7 17v6', 'm17 11 5 3v6l-5 3-5-3', 'm12 14 5 3 5-3M17 17v6'],
+  calendar: ['M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z', 'M7 2v5m10-5v5M3 10h18M7 14h1m3 0h1m3 0h1M7 17h1m3 0h1m3 0h1'],
+  document: ['M5 2h9l5 5v15H5Z', 'M14 2v6h5M8 12h8m-8 4h8m-8 3h5'],
+  cube: ['m12 2 9 5v10l-9 5-9-5V7z', 'm3 7 9 5 9-5M12 12v10M7.5 4.5l9 5'],
+};
+---
+<span class="craft-icon" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    {paths[Astro.props.kind].map(d => <path {d} />)}
+  </svg>
+</span>

@@ -1,0 +1,228 @@
+---
+import { Award, Building2, ConciergeBell, Globe2, Heart, Megaphone, MessagesSquare, Mic, Music, Presentation, Rocket, Sparkles, UsersRound, Utensils } from 'lucide-react';
+import BaseLayout from '../../layouts/base-layout.astro';
+import Lanyard from '../../components/showcase/lanyard/Lanyard.jsx';
+import ShowcaseMasonryGallery from '../../components/showcase/showcase-masonry-gallery';
+import ShowcaseReels from '../../components/showcase/showcase-reels';
+import { showcaseReels } from '../../data/showcase-reels';
+import { showcaseDetails } from '../../data/showcase-details';
+import { enquiryUrl } from '../../data/contact';
+import '../../styles/showcase-detail.css';
+
+export function getStaticPaths() {
+  return Object.entries(showcaseDetails).map(([category, detail]) => ({ params: { category }, props: { detail } }));
+}
+
+const { detail } = Astro.props;
+const category = Astro.params.category;
+const clips = showcaseReels[category] ?? ('mediaCategory' in detail ? showcaseReels[detail.mediaCategory] : undefined);
+const isWeddings = category === 'weddings';
+const isHospitality = category === 'hospitality';
+const isConferences = category === 'conferences';
+const usesConferenceLayout = ['lifestyle-experiential-entertainment', 'private-cultural-community', 'print-collateral'].includes(category);
+const hasDarkHero = category === 'corporate' || isConferences || usesConferenceLayout;
+const highlightIcons = category === 'lifestyle-experiential-entertainment'
+  ? [Sparkles, Megaphone, Globe2, Music]
+  : category === 'private-cultural-community'
+    ? [Heart, Globe2, UsersRound, Award]
+  : category === 'print-collateral'
+    ? [Music, Sparkles, Mic, UsersRound]
+  : isHospitality
+  ? [Building2, ConciergeBell, Utensils, Megaphone]
+  : isConferences
+    ? [Presentation, Mic, MessagesSquare, Globe2]
+    : hasDarkHero
+      ? [Presentation, UsersRound, Rocket, Award]
+      : [];
+const media = `/images/showcase/${'mediaCategory' in detail ? detail.mediaCategory : category}`;
+const heroImage = usesConferenceLayout ? 'category.webp' : hasDarkHero ? 'hero-motion.jpg' : 'hero-frame.jpg';
+---
+<BaseLayout title={`${detail.title} | Showcase`} description={detail.description}>
+  <article class="showcase-detail">
+    <section
+      class:list={['detail-hero', { 'detail-hero--weddings': isWeddings, 'detail-hero--hospitality': isHospitality, 'detail-hero--dark': hasDarkHero, 'detail-hero--conferences': isConferences || usesConferenceLayout }]}
+      style={isWeddings || isHospitality ? undefined : `--detail-hero-art: url("${media}/${heroImage}");${usesConferenceLayout ? '--hero-image-ratio: calc(1672 / 941);' : ''}`}
+      aria-labelledby="detail-title"
+    >
+      {isWeddings ? (
+        <div class="detail-bridal-art" data-bridal-art>
+          <img
+            src={`${media}/bridal-arch-color.png`}
+            width="1199"
+            height="1312"
+            alt="Illustration of a bride beneath a floral arch"
+          />
+          <img
+            class="detail-bridal-color"
+            src={`${media}/bridal-arch-color.png`}
+            width="1199"
+            height="1312"
+            alt=""
+          />
+        </div>
+      ) : isHospitality ? (
+        <div class="detail-hospitality-art">
+          <img
+            src={`${media}/hero-travelers.png`}
+            width="1122"
+            height="1402"
+            alt="Two travelers with luggage facing five views of a hotel and its interiors"
+          />
+        </div>
+      ) : !hasDarkHero && (
+        <div class="detail-lanyard" role="group" aria-label={`${detail.title} lanyard`}>
+          <Lanyard client:visible
+            frontImage={`/images/showcase/lanyard/${category}.jpg`}
+            backImage="/images/insho-logo.png"
+            strapImage="/images/insho-wordmark.png"
+            orientation="landscape"
+            imageFit="contain"
+            finish="glossy"
+            size={0.60}
+            cornerRadius={0.25}
+            strapLength={0.72}
+            strapWidth={1}
+            gravity={0.8}
+            breeze={0.28}
+          />
+        </div>
+      )}
+      <div class="detail-hero-copy">
+        <a class="detail-badge" href="/showcase/">Showcase</a>
+        <h1 id="detail-title">{detail.title}</h1>
+        <p>{detail.description}</p>
+        <a class="detail-reel" href={`${media}/video.mp4`} data-detail-reel><span aria-hidden="true">▶</span> Play Reel</a>
+      </div>
+    </section>
+
+    {isWeddings ? (
+      <section class="detail-vision detail-inset" aria-labelledby="vision-title">
+        <img
+          src={`${media}/vision-tableau.png`}
+          width="1200"
+          height="800"
+          alt="A couple toasting at a candlelit reception beneath a blue and ivory floral arch"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <p class="detail-eyebrow">The vision</p>
+          <h2 id="vision-title">A celebration beyond the ordinary.</h2>
+          <p>From intimate gatherings to grand affairs, we design celebrations around the people, places and details that make them personal.</p>
+        </div>
+        <ul>{detail.highlights.map(highlight => <li>{highlight}</li>)}</ul>
+      </section>
+    ) : (
+      <ul
+        class:list={['detail-highlights', { 'detail-highlights--cards': highlightIcons.length > 0, 'detail-highlights--hospitality': isHospitality }]}
+        aria-label={`${detail.title} highlights`}
+      >
+        {detail.highlights.map((highlight, index) => {
+          const Icon = highlightIcons[index];
+          return (
+            <li>
+              {Icon ? (
+                <span class="detail-highlight-icon" aria-hidden="true"><Icon size={24} strokeWidth={1.4} /></span>
+              ) : (
+                <span aria-hidden="true">{['◇', '◎', '✧', '▱'][index]}</span>
+              )}
+              <strong>{highlight}</strong>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+
+    <section class="detail-moments detail-inset" aria-labelledby="moments-title">
+      <p class="detail-eyebrow">Moments in motion</p>
+      <h2 id="moments-title">{detail.moments}</h2>
+      <p>{detail.intro}</p>
+      {clips || usesConferenceLayout ? <ShowcaseReels client:visible clips={clips} title={detail.title} media={media} items={detail.items} /> : <div class="detail-cards">
+        {detail.items.map(([, name], index) => (
+          <a href={`${media}/portfolio-${index + 1}.jpg`} data-detail-image>
+            <img src={`${media}/portfolio-${index + 1}.jpg`} alt="" loading="lazy" />
+            <span>{name}</span>
+          </a>
+        ))}
+      </div>}
+    </section>
+
+    <section class="detail-portfolio detail-inset" aria-labelledby="portfolio-title">
+      <p class="detail-eyebrow">The portfolio</p>
+      <ShowcaseMasonryGallery client:visible items={detail.items} media={media} title={detail.portfolio} />
+    </section>
+
+    <nav class="detail-related detail-inset" aria-label="Explore more Showcase categories">
+      <p class="detail-eyebrow">Explore more</p>
+      <div>{Object.entries(showcaseDetails).filter(([key]) => key !== category).map(([key, entry]) => (
+        <a href={`/showcase/${key}/`}>
+          <img src={`/images/showcase/${'mediaCategory' in entry ? entry.mediaCategory : key}/category.webp`} width="1672" height="941" alt="" loading="lazy" />
+          <span>{entry.title}</span>
+          <span class="detail-related-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}</div>
+    </nav>
+
+    <section class="detail-cta detail-inset" aria-labelledby="detail-cta-title">
+      <img src={`${media}/category.webp`} width="1672" height="941" alt="" loading="lazy" />
+      <div class="detail-cta-copy">
+        <h2 id="detail-cta-title">{detail.invitation}</h2>
+        <p>{detail.invitationText}</p>
+        <a href={enquiryUrl}>Share Your Brief <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <dialog class="detail-dialog" aria-label={`${detail.title} media`}>
+      <form method="dialog"><button type="submit" aria-label="Close media">×</button></form>
+      <video controls playsinline preload="none" hidden></video>
+      <img alt="" hidden />
+    </dialog>
+  </article>
+</BaseLayout>
+
+<script>
+  const bridalArt = document.querySelector<HTMLElement>('[data-bridal-art]');
+  if (bridalArt) {
+    bridalArt.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      const bounds = bridalArt.getBoundingClientRect();
+      bridalArt.style.setProperty('--reveal-x', `${event.clientX - bounds.left}px`);
+      bridalArt.style.setProperty('--reveal-y', `${event.clientY - bounds.top}px`);
+      bridalArt.setAttribute('data-revealing', '');
+    });
+    bridalArt.addEventListener('pointerleave', () => bridalArt.removeAttribute('data-revealing'));
+  }
+
+  const detail = document.querySelector('.showcase-detail');
+  if (detail) {
+    const dialog = detail.querySelector('dialog')!;
+    const video = dialog.querySelector('video')!;
+    const image = dialog.querySelector('img')!;
+    detail.addEventListener('click', event => {
+      if (!(event instanceof MouseEvent) || !(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[data-detail-reel], a[data-detail-image]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const isReel = link.hasAttribute('data-detail-reel');
+      video.hidden = !isReel;
+      image.hidden = isReel;
+      if (isReel) {
+        video.src = link.href;
+      } else {
+        image.src = link.href;
+        image.alt = link.querySelector('img')?.alt || link.textContent?.trim() || '';
+      }
+
+      dialog.showModal();
+      if (isReel) void video.play().catch(() => {});
+    });
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      image.removeAttribute('src');
+    });
+  }
+</script>

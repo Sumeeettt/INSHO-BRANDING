@@ -1,0 +1,13 @@
+---
+import { enquiryTypes } from '../../data/contact';
+---
+<fieldset class="contact-options" aria-describedby="enquiry-category-error" data-motion-group>
+  <legend>What are you looking for?</legend>
+  {enquiryTypes.map(({ id, label }) => (
+    <label class="contact-choice">
+      <input type="checkbox" name="enquiryTypes" value={id} />
+      <span>{label}</span>
+    </label>
+  ))}
+  <p id="enquiry-category-error" class="contact-error" aria-live="polite"></p>
+</fieldset>

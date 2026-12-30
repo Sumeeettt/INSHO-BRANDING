@@ -10,19 +10,19 @@
   --color-black-rgb: 0 0 0;
   --color-mist: #f6f7fb;
   --color-ice: #e6f0fb;
+  --color-footer-start: #eff7fc;
+  --color-footer-end: #dfeff9;
   --color-deep: #000142;
   --color-deep-rgb: 0 1 66;
   --color-bg: var(--color-navy);
   --color-fg: var(--color-white);
   --color-accent: var(--color-cyan);
   --font: 'Aptos', 'Segoe UI', system-ui, sans-serif;
-  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
-  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
-  --font-script: 'Pinyon Script', cursive;
   --color-script-blue: #2e7be6;
   --space-1: 0.5rem; --space-2: 1rem; --space-3: 2rem; --space-4: 4rem; --space-5: 8rem;
   --radius: 0.5rem;
   --gutter: clamp(1.5rem, 9vw, 10rem);
+  --header-inset: var(--gutter);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --tracking-caps: 0.16em;
@@ -42,4 +42,8 @@
   --portal-edge: rgb(46 123 230 / 0.14);
   --portal-turn: 48s;
   --portal-drift: 14s;
+}
+
+@media (max-width: 48rem) {
+  :root { --header-inset: 3vw; }
 }

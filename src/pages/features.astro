@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import Hero from '../components/features/features-hero.astro';
+import Direction from '../components/features/design-intelligence.astro';
+import Visualization from '../components/features/visualization-intelligence.astro';
+import Documentation from '../components/features/documentation-intelligence.astro';
+import Approval from '../components/features/approval-intelligence.astro';
+import Collaboration from '../components/features/production-collaboration.astro';
+import Workflow from '../components/features/no-prompt-dependency.astro';
+import Close from '../components/features/features-close.astro';
+import '../styles/features.css';
+---
+<BaseLayout
+  title="Features | Event Design Intelligence"
+  description="Discover how Insho connects event references, creative direction, visualization, documentation, approvals and production workflows through design intelligence."
+>
+  <link slot="head" rel="canonical" href="https://insho-branding.pages.dev/features/" />
+  <div class="features">
+    <Hero />
+    <Direction />
+    <Visualization />
+    <Documentation />
+    <Approval />
+    <Collaboration />
+    <Workflow />
+    <Close />
+  </div>
+</BaseLayout>

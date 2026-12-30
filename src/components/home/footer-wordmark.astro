@@ -1,0 +1,47 @@
+---
+import '@fontsource/anton/400.css';
+
+interface Props { word?: string }
+const { word = 'inshō' } = Astro.props;
+---
+<div class="wordmark-stage">
+  <canvas data-footer-wordmark={word} role="img" aria-label={word}>{word}</canvas>
+</div>
+
+<script>
+  import { mountFooterWordmark } from '../../lib/footer-wordmark';
+  import { startSmoothScroll } from '../../lib/smooth-scroll';
+
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-footer-wordmark]').forEach((canvas) => {
+    const footer = canvas.closest('footer');
+    if (footer) mountFooterWordmark(canvas, footer, canvas.dataset.footerWordmark ?? '');
+  });
+
+  document.querySelector('[data-footer-top]')?.addEventListener('click', () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    const scroll = startSmoothScroll();
+    if (scroll) scroll.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+<style>
+  .wordmark-stage {
+    --u: min(calc(100vw / 1920), calc(100svh / 1080));
+    position: relative;
+    height: calc(726 * var(--u));
+    margin-inline: calc(-1 * var(--footer-inset));
+    margin-bottom: clamp(1.25rem, 2vw, 2.5rem);
+  }
+  canvas {
+    position: absolute;
+    left: 0;
+    bottom: calc(66 * var(--u));
+    width: 100%;
+    height: calc(660 * var(--u));
+    touch-action: pan-y;
+  }
+</style>

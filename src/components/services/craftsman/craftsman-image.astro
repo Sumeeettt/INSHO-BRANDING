@@ -1,0 +1,8 @@
+---
+import type { CraftsmanCrop } from '../../../data/craftsman';
+interface Props { crop: CraftsmanCrop; alt: string }
+const { crop, alt } = Astro.props;
+---
+<svg class="craft-image" viewBox={crop.join(' ')} role="img" aria-label={alt} preserveAspectRatio="xMidYMid slice">
+  <image href="/images/services/design-intelligence.webp" width="1672" height="941" />
+</svg>

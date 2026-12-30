@@ -1,0 +1,77 @@
+.skiper-card-carousel {
+  padding: 1.25rem clamp(1rem, 6vw, 4rem) 0;
+  overflow: clip;
+}
+
+.skiper-card-carousel .Carousal_002 {
+  width: min(100%, 22rem);
+  padding-bottom: 3.75rem;
+  --swiper-theme-color: var(--color-navy);
+}
+
+.skiper-card-carousel .swiper-slide {
+  height: auto;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: clamp(0.55rem, 1.5vw, 1rem);
+  background: var(--color-white);
+  box-shadow: 0 0.35rem 1.2rem rgb(var(--color-deep-rgb) / 0.12);
+}
+
+.skiper-card-carousel img {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  height: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.skiper-card-caption {
+  flex-shrink: 0;
+  padding: 0.85rem 0.55rem;
+  text-align: center;
+  color: var(--color-deep);
+  font-size: clamp(0.68rem, 1.2vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skiper-card-carousel .swiper-pagination {
+  bottom: 0.95rem;
+  pointer-events: none;
+}
+
+.skiper-card-carousel .swiper-pagination-bullet {
+  pointer-events: auto;
+}
+
+.skiper-card-carousel :is(.swiper-button-prev, .swiper-button-next) {
+  z-index: 11;
+  top: auto;
+  bottom: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  border: 1px solid var(--color-thread);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-deep);
+}
+
+.skiper-card-carousel .swiper-button-prev { left: 0; }
+.skiper-card-carousel .swiper-button-next { right: 0; }
+.skiper-card-carousel :is(.swiper-button-prev, .swiper-button-next)::after { content: none; }
+.skiper-card-carousel :is(.swiper-button-prev, .swiper-button-next) svg { width: 1.25rem; height: 1.25rem; }
+.skiper-card-carousel :is(button, .swiper-pagination-bullet):focus-visible {
+  outline: 2px solid var(--color-script-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skiper-card-carousel { opacity: 1 !important; transform: none !important; }
+  .skiper-card-carousel .swiper-wrapper { transition-duration: 0ms !important; }
+}

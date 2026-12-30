@@ -1,0 +1,24 @@
+---
+import frames from '../../data/event-turntables.json';
+interface Props { slug: string; label: string }
+const { slug, label } = Astro.props;
+const info = frames[slug as keyof typeof frames];
+const base = `/images/home/events/turntables/${slug}`;
+---
+<div class="turntable" data-frames={`${base}-frames.webp`} data-count={info.frames}>
+  <canvas width={info.width} height={info.height} tabindex="0" role="slider" aria-label={`${label} rotation. Use arrow keys to rotate; Space to pause or play.`} aria-valuemin="1" aria-valuemax={info.frames} aria-valuenow="1" hidden></canvas>
+  <img src={`${base}-poster.webp`} width={info.width} height={info.height} alt={`${label} preview`} loading="lazy" />
+
+</div>
+<style>
+  .turntable { position: absolute; inset: auto 0 0; width: 100%; }
+  canvas, img { width: 100%; height: auto;  }
+  canvas { cursor: grab; touch-action: pan-y; }
+  canvas:active { cursor: grabbing; }
+  [hidden] { display: none !important; }
+  canvas:focus-visible { outline: 2px solid var(--color-script-blue); outline-offset: 4px; }
+</style>
+<script>
+  import { initEventTurntable } from '../../lib/event-turntable';
+  document.querySelectorAll<HTMLElement>('.turntable').forEach(initEventTurntable);
+</script>

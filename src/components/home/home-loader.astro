@@ -10,19 +10,45 @@
   <span class="loader-track"><span class="loader-progress"></span></span>
   <span class="loader-count loader-count-start">Loading<span class="loader-dot">.</span><span class="loader-dot">.</span><span class="loader-dot">.</span></span>
   <span class="loader-count loader-count-end">0%</span>
-  <div class="block-scene">
-    <div class="block">
-      {[0, 1, 2].map((i) => (
-        <div class="slab" style={`--i: ${i}`}>
-          <span class="face face-top"></span>
-          <span class="face face-front"></span>
-          <span class="face face-right"></span>
-        </div>
-      ))}
-      <span class="solid solid-top"></span>
-      <span class="solid solid-right"></span>
-      <span class="block-face"></span>
-    </div>
+  <div class="loader-logo">
+    <img class="loader-logo-art" src="/images/loader-logo.png" width="560" height="492" alt="" fetchpriority="high" data-loader-asset />
+    <svg class="loader-spiral" viewBox="0 0 560 492" aria-hidden="true">
+      <defs>
+        <linearGradient id="loader-stroke-fade" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#dff8ff" stop-opacity="0" />
+          <stop offset=".42" stop-color="#bceeff" stop-opacity=".96" />
+          <stop offset="1" stop-color="#80d8f4" stop-opacity="0" />
+        </linearGradient>
+        <clipPath id="loader-spiral-silhouette" clipPathUnits="userSpaceOnUse">
+          <path fill-rule="evenodd" d="M216 309 C216 252 215 201 185 148 C147 91 167 25 218 9 C263 -5 322 7 348 44 C369 74 363 117 350 143 C335 173 311 183 282 174 C300 174 324 165 337 146 C353 123 352 91 337 69 C319 41 286 33 260 43 C235 53 223 77 222 105 L220 309 Z" />
+        </clipPath>
+        <mask id="loader-stroke-mask" maskUnits="userSpaceOnUse" x="170" y="0" width="210" height="315" mask-type="alpha">
+          <rect x="170" y="0" width="210" height="315" fill="black" />
+          <g fill="none" stroke="white" stroke-width="5" stroke-linecap="round">
+            <path d="M216 299 C216 248 214 198 185 145 C156 93 178 35 224 14" /><path d="M217 285 C217 234 214 193 190 145 C164 94 183 37 232 11" /><path d="M218 269 C218 222 215 186 196 143 C174 94 190 39 241 9" /><path d="M219 251 C219 211 217 178 203 141 C185 94 199 41 251 8" /><path d="M220 232 C220 198 220 168 211 138 C198 94 210 43 262 8" /><path d="M221 211 C221 183 223 157 219 134 C212 94 222 46 273 8" /><path d="M222 191 C222 169 226 146 228 130 C226 94 235 50 285 10" /><path d="M223 177 C223 157 231 138 239 125 C242 94 248 54 297 13" /><path d="M224 167 C225 148 237 132 251 121 C258 94 262 60 308 17" /><path d="M226 163 C231 145 245 130 263 121 C274 96 278 67 318 23" /><path d="M232 162 C240 146 257 132 276 125 C291 102 294 76 328 31" /><path d="M240 163 C250 148 268 137 289 132 C308 111 311 87 337 42" /><path d="M250 165 C262 152 281 144 303 140 C324 123 328 99 345 55" /><path d="M260 168 C274 157 295 151 316 148 C339 136 342 113 351 70" /><path d="M270 170 C287 163 308 159 328 157 C350 149 354 128 356 86" /><path d="M280 171 C298 168 319 166 338 165 C358 161 363 143 360 103" /><path d="M290 169 C310 170 330 171 347 171 C365 171 371 156 364 120" />
+          </g>
+        </mask>
+      </defs>
+      <g class="loader-spiral-lines" clip-path="url(#loader-spiral-silhouette)" mask="url(#loader-stroke-mask)" fill="none" stroke="url(#loader-stroke-fade)" stroke-width="2.6" stroke-linecap="butt">
+        <path d="M216 299 C216 248 214 198 185 145 C156 93 178 35 224 14" />
+        <path d="M217 285 C217 234 214 193 190 145 C164 94 183 37 232 11" />
+        <path d="M218 269 C218 222 215 186 196 143 C174 94 190 39 241 9" />
+        <path d="M219 251 C219 211 217 178 203 141 C185 94 199 41 251 8" />
+        <path d="M220 232 C220 198 220 168 211 138 C198 94 210 43 262 8" />
+        <path d="M221 211 C221 183 223 157 219 134 C212 94 222 46 273 8" />
+        <path d="M222 191 C222 169 226 146 228 130 C226 94 235 50 285 10" />
+        <path d="M223 177 C223 157 231 138 239 125 C242 94 248 54 297 13" />
+        <path d="M224 167 C225 148 237 132 251 121 C258 94 262 60 308 17" />
+        <path d="M226 163 C231 145 245 130 263 121 C274 96 278 67 318 23" />
+        <path d="M232 162 C240 146 257 132 276 125 C291 102 294 76 328 31" />
+        <path d="M240 163 C250 148 268 137 289 132 C308 111 311 87 337 42" />
+        <path d="M250 165 C262 152 281 144 303 140 C324 123 328 99 345 55" />
+        <path d="M260 168 C274 157 295 151 316 148 C339 136 342 113 351 70" />
+        <path d="M270 170 C287 163 308 159 328 157 C350 149 354 128 356 86" />
+        <path d="M280 171 C298 168 319 166 338 165 C358 161 363 143 360 103" />
+        <path d="M290 169 C310 170 330 171 347 171 C365 171 371 156 364 120" />
+      </g>
+    </svg>
   </div>
   <span class="loader-grain"></span>
 </div>
@@ -82,120 +108,21 @@
     transform: scaleX(0);
     transform-origin: center;
   }
-  .block-scene {
-    --size: clamp(3rem, 6.5vw, 5rem);
-    --half: calc(var(--size) / 2);
-    --band: calc(var(--size) * 1.6);
+  .loader-logo {
     position: relative;
-    width: var(--size);
-    height: var(--size);
-    transform-style: preserve-3d;
+    width: clamp(10rem, 22vw, 18rem);
+    padding: 1rem;
+    background: white;
   }
-  .block {
-    --rx: -30deg;
-    --ry: -45deg;
+  .loader-logo-art { display: block; width: 100%; height: auto; }
+  .loader-spiral {
     position: absolute;
-    inset: 0;
-    transform-style: preserve-3d;
-    transform: rotateX(var(--rx)) rotateY(var(--ry));
-  }
-  .block-face,
-  .solid {
-    position: absolute;
-    opacity: 0;
-    backface-visibility: hidden;
-  }
-  .block-face {
-    inset: -1px;
-    background: #f9fafb;
-    transform: translateZ(calc(var(--half) + 1px));
-  }
-  .solid {
-    left: -1px;
-    top: -1px;
-    width: calc(var(--size) + 2px);
-    height: calc(var(--size) + 2px);
-  }
-  .solid-top {
-    background: #fdfdfe;
-    transform-origin: 50% 0;
-    transform: translateZ(calc(var(--half) * -1 - 1px)) rotateX(90deg);
-  }
-  .solid-right {
-    background: #e9ebf0;
-    transform: rotateY(90deg) translateZ(calc(var(--half) + 1px));
-  }
-  .slab {
-    position: absolute;
-    left: 0;
-    top: calc(var(--i) * var(--size) / 3);
-    width: var(--size);
-    height: calc(var(--size) / 3);
-    transform-style: preserve-3d;
-    --sy: calc(var(--i) * var(--size) / 3);
-  }
-  .face {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: var(--size);
-    height: 100%;
+    inset: 1rem;
+    width: calc(100% - 2rem);
+    height: calc(100% - 2rem);
     overflow: hidden;
-    backface-visibility: hidden;
-    background: var(--color-pearl);
-    opacity: 0;
   }
-  .face::before,
-  .face::after {
-    content: '';
-    position: absolute;
-  }
-  .face::before {
-    left: calc(-1 * var(--fx) - var(--band));
-    top: calc(-1 * var(--fy) - var(--band));
-    width: calc(var(--size) * 4 + var(--band) * 2);
-    height: calc(var(--size) * 3 + var(--band) * 2);
-    background: repeating-linear-gradient(
-      135deg,
-      var(--color-pearl) 0,
-      var(--color-iris-cyan) calc(var(--band) * 0.3),
-      var(--color-iris-lilac) calc(var(--band) * 0.46),
-      var(--color-white) calc(var(--band) * 0.58),
-      var(--color-pearl) var(--band)
-    );
-    animation: chroma-flow 4.5s linear infinite;
-  }
-  .face::after {
-    inset: 0;
-  }
-  @keyframes chroma-flow {
-    to {
-      transform: translate(calc(var(--band) * 0.7071), calc(var(--band) * 0.7071));
-    }
-  }
-  .face-front {
-    --fx: var(--size);
-    --fy: calc(var(--size) + var(--sy));
-    transform: translateZ(var(--half));
-  }
-  .face-right {
-    --fx: calc(var(--size) * 2);
-    --fy: calc(var(--size) + var(--sy));
-    transform: rotateY(90deg) translateZ(var(--half));
-  }
-  .face-right::after {
-    background: rgb(var(--color-deep-rgb) / 0.16);
-  }
-  .face-top {
-    --fx: var(--size);
-    --fy: var(--sy);
-    height: var(--size);
-    transform-origin: 50% 0;
-    transform: translateZ(calc(var(--half) * -1)) rotateX(90deg);
-  }
-  .face-top::after {
-    background: rgb(255 255 255 / 0.2);
-  }
+  .loader-spiral-lines path { stroke-dasharray: 18 1000; stroke-dashoffset: 1000; opacity: 1; }
   .loader-grain {
     position: absolute;
     inset: 0;
@@ -235,9 +162,8 @@
   if (!loader || skip || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     done();
   } else {
-    const block = loader.querySelector<HTMLElement>('.block')!;
-    const scene = loader.querySelector<HTMLElement>('.block-scene')!;
-    const slabs = loader.querySelectorAll<HTMLElement>('.slab');
+    const scene = loader.querySelector<HTMLElement>('.loader-logo')!;
+    const spiralLines = loader.querySelectorAll<SVGPathElement>('.loader-spiral-lines path');
     const bar = loader.querySelector<HTMLElement>('.loader-progress')!;
     const labels = loader.querySelectorAll<HTMLElement>('.loader-count');
     const percent = loader.querySelector<HTMLElement>('.loader-count-end')!;
@@ -255,12 +181,22 @@
     const HALF = 0.65;
     const CYCLE = HALF * 2;
     const STEPS = 3;
-    const SLIDE = 16;
 
-    const entrance = gsap
-      .timeline()
-      .fromTo(slabs, { y: -36 }, { y: 0, duration: 0.7, ease: 'ae-out', stagger: { each: 0.09, from: 'end' } }, 0)
-      .to(loader.querySelectorAll('.slab .face'), { opacity: 1, duration: 0.3, ease: 'power1.out', stagger: (i) => (2 - Math.floor(i / 3)) * 0.09 }, 0);
+
+    const entrance = gsap.fromTo(scene, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.7, ease: 'ae-out' });
+
+    spiralLines.forEach((line, index) => {
+      const length = line.getTotalLength();
+      gsap.set(line, { strokeDasharray: `18 ${length}`, strokeDashoffset: length });
+      gsap.to(line, {
+        strokeDashoffset: 0,
+        duration: 1.65,
+        ease: 'none',
+        repeat: -1,
+        repeatDelay: 0.15,
+        delay: index * 0.085,
+      });
+    });
 
     gsap.set(dots, { opacity: 0 });
     function renderCount() {
@@ -272,14 +208,6 @@
       return new Promise<void>((resolve) => {
         gsap
           .timeline({ onComplete: resolve })
-          .to(slabs, {
-            y: (i) => (i - 1) * 12,
-            x: (i) => (i === (dir === 1 ? 0 : 2) ? SLIDE : 0),
-            z: (i) => (i === (dir === 1 ? 2 : 0) ? SLIDE : 0),
-            duration: HALF,
-            ease: EASE,
-          }, 0)
-          .to(slabs, { y: 0, x: 0, z: 0, duration: HALF, ease: EASE }, HALF)
           .fromTo(dots, { opacity: 0, y: 3 }, { opacity: 1, y: 0, duration: HALF * 0.6, ease: EASE, stagger: HALF * 0.2 }, 0)
           .to(dots, { opacity: 0, duration: HALF * 0.5, ease: EASE }, HALF * 1.5)
           .to(bar, { scaleX: target, duration: CYCLE, ease: EASE, onUpdate: renderCount }, 0);
@@ -292,10 +220,7 @@
     entrance.then(() => cycle(0, 1)).then(() => {
       gsap
         .timeline({ onComplete: done })
-        .to(loader.querySelectorAll('.block-face, .solid'), { opacity: 1, duration: 0.5, ease: EASE })
-        .set(slabs, { autoAlpha: 0 })
         .to([loader.querySelector('.loader-track'), ...labels], { opacity: 0, duration: 0.4, ease: EASE }, '+=0.15')
-        .to(block, { '--rx': '0deg', '--ry': '0deg', duration: 0.8, ease: EASE }, '<')
         .to(scene, { scale: 0.6, y: 24, opacity: 0, duration: 0.7, ease: EASE })
         .to(loader, { autoAlpha: 0, duration: 0.6, ease: EASE }, '<0.2')
         .add(markLoaderDone, '<');

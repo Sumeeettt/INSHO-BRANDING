@@ -1,0 +1,363 @@
+---
+import { stages } from '../../data/services';
+
+const imagePath = (index: number) => `/images/services/design-to-production-${index + 1}.webp`;
+---
+<section id="design-to-production" aria-labelledby="production-heading" data-production>
+  <div class="production-panel">
+    <header>
+      <p class="label">Design to Production</p>
+      <h2 id="production-heading">A beautiful idea is only the beginning.</h2>
+    </header>
+
+    <div class="production-layout">
+      <ol class="production-stages">
+        {stages.map(([title, description], index) => (
+          <li class:list={{ 'is-current': index === 0 }}>
+            <img src={imagePath(index)} width="543" height="372" alt="" />
+            <div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="production-canvas" id="production-canvas">
+        {stages.map(([, , alt], index) => (
+          <img class="production-layer" src={imagePath(index)} width="543" height="372"
+            {alt} aria-hidden={index === 0 ? undefined : 'true'} decoding="async"
+            fetchpriority={index === 0 ? 'auto' : 'low'} />
+        ))}
+      </div>
+    </div>
+
+    <nav class="production-navigation" aria-label="Design to Production stages">
+      <div class="production-track" aria-hidden="true"></div>
+      {stages.map(([title], index) => (
+        <button type="button" aria-controls="production-canvas"
+          aria-current={index === 0 ? 'step' : undefined}>{title}</button>
+      ))}
+    </nav>
+    <div class="production-controls">
+      <button class="glass-icon" type="button" data-production-step="-1"
+        aria-label="Previous stage" aria-controls="production-canvas">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m12 5-5 5 5 5" /></svg>
+      </button>
+      <button class="production-playback glass-icon" type="button"
+        aria-label="Pause autoplay" aria-controls="production-canvas">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path class="pause-icon" d="M7 5v10m6-10v10" />
+          <path class="play-icon" d="m7 5 8 5-8 5z" />
+        </svg>
+      </button>
+      <button class="glass-icon" type="button" data-production-step="1"
+        aria-label="Next stage" aria-controls="production-canvas">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m8 5 5 5-5 5" /></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  #design-to-production {
+    --production-gap: clamp(0.85rem, 2.2vw, 2rem);
+    --production-width: min(86rem, calc(117svh + var(--production-gap)));
+    padding: 0;
+  }
+  .production-panel {
+    padding: clamp(1.25rem, 4svh, 3rem) var(--inset);
+    background: var(--color-white);
+  }
+  .production-panel header { padding: 0 0 var(--production-gap); }
+  .production-panel header .label { margin-bottom: 0.55rem; }
+  .production-panel h2 { font-size: clamp(1.85rem, 3.45vw, 4.25rem); }
+  .production-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+    align-items: center;
+    gap: var(--production-gap);
+    margin-inline: auto;
+    max-width: var(--production-width);
+  }
+  .production-stages {
+    display: grid;
+    gap: clamp(0.65rem, 1.4svh, 1.25rem);
+    text-align: left;
+  }
+  .production-stages li {
+    display: grid;
+    grid-template-columns: clamp(3.25rem, 6vw, 6.5rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.65rem, 1.2vw, 1.1rem);
+    color: #52617b;
+  }
+  .production-stages h3 {
+    font: 600 clamp(0.95rem, 1.2vw, 1.25rem)/1.2 var(--font);
+  }
+  .production-stages p {
+    margin: 0.3rem 0 0;
+    max-width: none;
+    font-size: clamp(0.875rem, 1vw, 1.05rem);
+    line-height: 1.4;
+    color: inherit;
+  }
+  .production-stages img {
+    width: 100%;
+    aspect-ratio: 543 / 372;
+    object-fit: cover;
+    opacity: 0.35;
+    transition: opacity 220ms ease;
+  }
+  .production-stages .is-current { color: var(--color-deep); }
+  .production-stages .is-current img { opacity: 1; }
+  .production-stages .is-current > div { animation: production-caption 260ms ease both; }
+  @keyframes production-caption {
+    from { opacity: 0.4; transform: translateY(8px); }
+  }
+  .production-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 543 / 372;
+    overflow: hidden;
+    justify-self: center;
+  }
+  .production-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .production-layer:not(:first-child) { opacity: 0; }
+  .production-layer.is-loading { visibility: hidden; }
+  .production-layer.is-revealing {
+    --reveal: 0%;
+    mask-image: linear-gradient(to right, black calc(var(--reveal) - 18%), transparent var(--reveal));
+  }
+  .production-navigation {
+    position: relative;
+    display: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: var(--production-gap) auto 0;
+    max-width: var(--production-width);
+  }
+  [data-production-ready] .production-navigation { display: grid; }
+  .production-navigation button {
+    position: relative;
+    padding: 0.45rem 0.3rem 0.65rem;
+    border: 0;
+    background: none;
+    color: #52617b;
+    cursor: pointer;
+    font-size: clamp(0.75rem, 1vw, 1rem);
+    line-height: 1.2;
+  }
+  .production-navigation button[aria-current] {
+    color: var(--color-deep);
+    font-weight: 700;
+  }
+  .production-navigation button:focus-visible, .production-controls button:focus-visible {
+    outline: 2px solid var(--color-script-blue);
+    outline-offset: -3px;
+  }
+  .production-track {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--color-ice);
+  }
+  .production-track::after {
+    content: '';
+    display: block;
+    width: 25%;
+    height: 100%;
+    transform: translateX(var(--stage-offset, 0%));
+    background: var(--color-deep);
+    transition: transform 250ms var(--ease-out);
+  }
+  .production-controls {
+    display: none;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+  }
+  [data-production-ready] .production-controls { display: flex; }
+  .production-controls button:not([hidden]) {
+    display: grid;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    place-items: center;
+    cursor: pointer;
+  }
+  .production-controls svg {
+    width: 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .production-playback .play-icon,
+  .production-playback.is-paused .pause-icon { display: none; }
+  .production-playback.is-paused .play-icon { display: block; }
+  @media (max-width: 760px) {
+    #design-to-production { scroll-margin-top: 6.5rem; }
+    .production-layout { grid-template-columns: minmax(0, 1fr); }
+    .production-canvas {
+      grid-row: 1;
+      width: min(100%, 34rem);
+    }
+    [data-production-ready] .production-stages {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    [data-production-ready] .production-stages li {
+      grid-area: 1 / 1;
+      display: block;
+      visibility: hidden;
+    }
+    [data-production-ready] .production-stages .is-current { visibility: visible; }
+    [data-production-ready] .production-stages img { display: none; }
+    .production-layout, .production-navigation { max-width: 34rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .production-stages .is-current > div { animation: none; }
+    .production-stages img, .production-track::after { transition: none; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const stageDuration = 3500;
+
+  for (const section of document.querySelectorAll<HTMLElement>('[data-production]')) {
+    const layers = [...section.querySelectorAll<HTMLImageElement>('.production-layer')];
+    const captions = [...section.querySelectorAll<HTMLElement>('.production-stages li')];
+    const buttons = [...section.querySelectorAll<HTMLButtonElement>('.production-navigation button')];
+    const playback = section.querySelector<HTMLButtonElement>('.production-playback')!;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    let current = 0;
+    let requestedStage = 0;
+    let paused = false;
+    let inView = false;
+    let timer: number | undefined;
+    let transition: gsap.core.Tween | undefined;
+
+    function startTimer() {
+      window.clearTimeout(timer);
+      if (paused || reducedMotion.matches || !inView || document.hidden) return;
+      timer = window.setTimeout(() => {
+        const next = (current + 1) % layers.length;
+        if (!layers[next].classList.contains('is-loading')) selectStage(next);
+        startTimer();
+      }, stageDuration);
+    }
+
+    function selectStage(index: number) {
+      if (current === index) return;
+      const previous = current;
+      current = index;
+      transition?.kill();
+      section.style.setProperty('--stage-offset', `${index * 100}%`);
+      const animate = !reducedMotion.matches;
+      layers.forEach((image, i) => {
+        const selected = i === index;
+        captions[i].classList.toggle('is-current', selected);
+        if (selected) {
+          buttons[i].setAttribute('aria-current', 'step');
+          image.removeAttribute('aria-hidden');
+        } else {
+          buttons[i].removeAttribute('aria-current');
+          image.setAttribute('aria-hidden', 'true');
+        }
+        image.classList.remove('is-revealing');
+        gsap.set(image, {
+          opacity: animate ? Number(i === previous) : Number(selected),
+          zIndex: selected ? 2 : Number(i === previous),
+          '--reveal': '0%',
+        });
+      });
+      if (!animate) return;
+
+      const incoming = layers[index];
+      incoming.classList.add('is-revealing');
+      transition = gsap.to(incoming, {
+        opacity: 1,
+        '--reveal': '118%',
+        duration: 0.55,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          incoming.classList.remove('is-revealing');
+          gsap.set(layers[previous], { opacity: 0 });
+        },
+      });
+    }
+
+    for (const image of layers.slice(1)) {
+      if (image.complete && image.naturalWidth) continue;
+      image.classList.add('is-loading');
+      image.decode().then(() => image.classList.remove('is-loading')).catch(() => {});
+    }
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        requestedStage = index;
+        const image = layers[index];
+        if (image.classList.contains('is-loading')) {
+          window.clearTimeout(timer);
+          image.decode().then(() => {
+            if (requestedStage !== index) return;
+            selectStage(index);
+            startTimer();
+          }).catch(startTimer);
+          return;
+        }
+        selectStage(index);
+        startTimer();
+      }, { signal });
+    });
+
+    for (const arrow of section.querySelectorAll<HTMLButtonElement>('[data-production-step]')) {
+      arrow.addEventListener('click', () => {
+        const step = Number(arrow.dataset.productionStep);
+        buttons[(current + step + buttons.length) % buttons.length].click();
+      }, { signal });
+    }
+
+    playback.addEventListener('click', () => {
+      paused = !paused;
+      playback.classList.toggle('is-paused', paused);
+      playback.setAttribute('aria-label', paused ? 'Play stages' : 'Pause autoplay');
+      startTimer();
+    }, { signal });
+
+    function updateMotion() {
+      playback.hidden = reducedMotion.matches;
+      if (reducedMotion.matches) transition?.progress(1);
+      startTimer();
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      startTimer();
+    }, { threshold: 0.5 });
+    observer.observe(section);
+    document.addEventListener('visibilitychange', startTimer, { signal });
+    reducedMotion.addEventListener('change', updateMotion, { signal });
+    window.addEventListener('pagehide', (event) => {
+      if (event.persisted) return;
+      listeners.abort();
+      observer.disconnect();
+      window.clearTimeout(timer);
+      transition?.kill();
+    }, { signal });
+
+    updateMotion();
+    section.setAttribute('data-production-ready', '');
+  }
+</script>

@@ -1,0 +1,30 @@
+---
+import Artwork from './artwork.astro';
+import { studio } from '../../data/services';
+---
+<section id="design-studio" data-motion-section>
+  <header>
+    <p class="label">Design Intelligence</p>
+    <h2 data-motion-heading>Designing what is yet to exist.</h2>
+  </header>
+  <div class="studio-layout">
+    <Artwork name="design-studio-moodboard" sizes="(max-width: 760px) 90vw, 45vw" ripple
+      alt="Circular moodboard connecting blue hydrangeas, satin and silver finishes to a tiered stage concept" />
+    <div>
+      {studio.map(group => (
+        <div class="discipline" data-motion-item>
+          <h3 class="label">{group.title}</h3>
+          <p>{group.description}</p>
+          <ul class="details">{group.services.map(service => <li>{service}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { addMoodboardRipple } from '../../lib/moodboard-ripple';
+
+  const moodboard = document.querySelector<HTMLElement>('[data-moodboard-ripple]');
+  if (moodboard) addMoodboardRipple(moodboard);
+</script>

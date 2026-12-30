@@ -1,0 +1,52 @@
+---
+import { capabilities } from '../../data/services';
+import { craftsmanCards } from '../../data/craftsman';
+import CraftsmanCard from './craftsman/craftsman-card.astro';
+import CraftsmanImage from './craftsman/craftsman-image.astro';
+import CraftsmanConnector from './craftsman/craftsman-connector.astro';
+import '../../styles/craftsman.css';
+const pairedCards = [...craftsmanCards].sort((a, b) => a.row - b.row);
+---
+<section id="design-intelligence" class="craftsman" aria-labelledby="craftsman-title" data-craftsman>
+  <div class="craft-panel">
+    <header class="craft-heading">
+      <p class="label craft-eyebrow"><span>Custom Craftsman</span></p>
+      <h2 id="craftsman-title"><span class="craft-title-mask"><span class="craft-title-text">Artists bring life to events.</span></span></h2>
+    </header>
+
+    <div class="craft-diagram">
+      <svg class="craft-connectors" aria-hidden="true" focusable="false">
+        {craftsmanCards.map(card => <CraftsmanConnector id={card.id} />)}
+        <CraftsmanConnector id="references" />
+      </svg>
+      <div class="craft-core">
+        <figure class="craft-concept-reveal" data-craft-center>
+          <div class="craft-concept craft-edge" tabindex="0" aria-label="Main event concept">
+            <CraftsmanImage crop={[551, 260, 570, 389]} alt="The central event concept: ivory floral arches, pale blue drapery and hydrangeas surrounding a softly lit stage" />
+          </div>
+        </figure>
+        <figure class="craft-reference-reveal" data-craft-reference>
+          <div class="craft-reference craft-edge" tabindex="0" aria-label="Floral and material references">
+            <CraftsmanImage crop={[645, 734, 380, 151]} alt="Blue hydrangeas, white orchids and cascading white florals against pale blue satin" />
+          </div>
+        </figure>
+      </div>
+      {pairedCards.map(card => <CraftsmanCard {card} />)}
+    </div>
+
+    <div class="craft-services">
+      <ul class="craft-service-list" aria-label="Design and production services">
+        {capabilities.slice(0, 8).map(item => <li>{item}</li>)}
+      </ul>
+      <ul class="craft-service-list craft-service-list--more" aria-label="Further deliverables">
+        {capabilities.slice(8).map(item => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCraftsman } from '../../lib/craftsman';
+  const dispose = [...document.querySelectorAll<HTMLElement>('[data-craftsman]')].map(initCraftsman);
+  if (import.meta.hot) import.meta.hot.dispose(() => dispose.forEach(cleanup => cleanup()));
+</script>

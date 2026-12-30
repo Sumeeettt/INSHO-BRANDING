@@ -1,0 +1,155 @@
+---
+import { roles } from '../../data/features';
+const connections = [
+  'M 523 306 C 435 288 480 152 388 152',
+  'M 455 469 C 447 447 437 397 388 397',
+  'M 523 577 C 483 601 474 666 388 653',
+  'M 1149 306 C 1237 288 1192 152 1284 152',
+  'M 1217 469 C 1225 447 1235 397 1284 397',
+  'M 1149 577 C 1189 601 1198 666 1284 653',
+];
+---
+<section id="production-collaboration" aria-labelledby="feature-teams" data-motion-section>
+  <header class="feature-heading">
+    <p class="feature-label">Production &amp; Collaboration Intelligence</p>
+    <h2 id="feature-teams" data-motion-heading>One vision. Every team.</h2>
+  </header>
+  <figure class="team-diagram">
+    <div class="team-artwork">
+      <img src="/images/features/production-team-diagram.jpg" width="1672" height="941" loading="lazy" decoding="async"
+        alt="A central floral stage connected to six production and design deliverables." />
+      <div class="team-labels" aria-hidden="true">
+        {roles.map(([role], index) => (
+          <div style={`--label-x:${index < 3 ? 3.45 : 77.65}%;--card-center:${index < 3 ? 13 : 87}%;--cover-y:${[0.4, 33.9, 66.2][index % 3]}%;--caption-y:${[35.7, 68, 97.8][index % 3]}%`}>
+            <span class="team-label-cover"></span>
+            <span class="team-label-caption">{role}</span>
+          </div>
+        ))}
+      </div>
+      <svg class="team-connections" viewBox="0 0 1672 791" aria-hidden="true">
+        {connections.map((curve, index) => {
+          const row = index % 3;
+          const left = index < 3;
+          const edge = left ? 382 : 1290;
+          const far = left ? 53 : 1618;
+          const direction = left ? -1 : 1;
+          const top = [40, 299, 553][row];
+          const bottom = [249, 504, 757][row];
+          const center = [152, 397, 653][row];
+          const border = `M ${edge} ${center} V ${bottom - 18}
+            Q ${edge} ${bottom} ${edge + direction * 18} ${bottom}
+            H ${far - direction * 18} Q ${far} ${bottom} ${far} ${bottom - 18}
+            V ${top + 18} Q ${far} ${top} ${far - direction * 18} ${top}
+            H ${edge + direction * 18} Q ${edge} ${top} ${edge} ${top + 18} Z`;
+          return (
+            <g style={`--delay: ${180 + row * 240}ms`}>
+              <path class="team-pulse" d={curve} pathLength="100" />
+              <path class="team-card-trace" d={border} pathLength="100" />
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+    <figcaption class="visually-hidden">
+      <dl>
+        {roles.map(([role, output]) => <div><dt>{role}</dt><dd>{output}</dd></div>)}
+      </dl>
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .team-diagram {
+    width: min(calc(100% - 2 * var(--feature-inset)), 104.5rem);
+    margin-inline: auto;
+  }
+  .team-artwork {
+    position: relative;
+    aspect-ratio: 1672 / 791;
+    overflow: hidden;
+    container-type: inline-size;
+    mask-image:
+      linear-gradient(to right, transparent, black 5%, black 95%, transparent),
+      linear-gradient(to bottom, transparent, black 6%, black 99%, transparent),
+      radial-gradient(ellipse 34% 13% at 50% 0%, transparent 12%, rgb(0 0 0 / 0.25) 48%, black 100%);
+    mask-composite: intersect;
+  }
+  .team-diagram img {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(to bottom, black 88%, rgb(0 0 0 / 0.65) 95%, transparent 100%);
+  }
+  .team-connections { position: absolute; inset: 0; pointer-events: none; }
+  .team-labels { position: absolute; inset: 0; pointer-events: none; }
+  .team-labels span {
+    position: absolute;
+    font-size: 1.16cqw;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    line-height: 1.25;
+  }
+  .team-label-cover {
+    left: var(--label-x);
+    top: var(--cover-y);
+    width: 17%;
+    height: 4%;
+    background: linear-gradient(to right, #f5f7fa 82%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+  }
+  .team-label-caption {
+    z-index: 1;
+    top: var(--caption-y);
+    left: var(--card-center);
+    text-align: center;
+    transform: translate(-50%, -50%);
+    color: var(--color-deep);
+    white-space: nowrap;
+  }
+  .team-connections { width: 100%; height: 100%; }
+  .team-connections path {
+    fill: none;
+    stroke: var(--color-iris-cyan);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 26 140;
+    stroke-dashoffset: 27;
+    opacity: 0;
+  }
+  .team-connections .team-card-trace { stroke-dasharray: 9 140; }
+  @media (prefers-reduced-motion: no-preference) {
+    .team-diagram.is-visible .team-pulse {
+      animation: wire-trace 5s linear var(--delay) infinite;
+    }
+    .team-diagram.is-visible .team-card-trace {
+      animation: border-trace 5s linear calc(var(--delay) + 1050ms) infinite;
+    }
+    .team-diagram.is-visible img { animation: diagram-enter 650ms ease-out; }
+  }
+  @keyframes wire-trace {
+    0% { stroke-dashoffset: 27; opacity: 0; }
+    2%, 20% { opacity: 1; }
+    25%, 100% { stroke-dashoffset: -101; opacity: 0; }
+  }
+  @keyframes border-trace {
+    0% { stroke-dashoffset: 10; opacity: 0; }
+    3%, 27% { opacity: 1; }
+    32%, 100% { stroke-dashoffset: -101; opacity: 0; }
+  }
+  @keyframes diagram-enter {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+  }
+</style>
+
+<script>
+  const diagram = document.querySelector('.team-diagram');
+  if (diagram && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      diagram.classList.toggle('is-visible', entry.isIntersecting);
+    }, { threshold: 0.25 });
+    observer.observe(diagram);
+  }
+</script>

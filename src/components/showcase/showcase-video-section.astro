@@ -1,0 +1,23 @@
+---
+import ShowcaseVideo from './showcase-video.astro';
+
+interface Props {
+  category: string;
+  titleId: string;
+  label: string;
+  title: string;
+  alt: string;
+}
+
+const { category, titleId, label, title, alt } = Astro.props;
+---
+<section id={category} class="showcase-video-section" aria-labelledby={titleId} data-motion-section>
+  <header class="showcase-heading">
+    <p class="showcase-label">{label}</p>
+    <h2 id={titleId} data-motion-heading>{title}</h2>
+  </header>
+  <a href={`/showcase/${category}/`} class="showcase-view-more showcase-label" aria-label={`View more: ${label}`}>View more</a>
+  <div class="showcase-split-stage">
+    <ShowcaseVideo {category} width={1216} height={684} {alt} />
+  </div>
+</section>

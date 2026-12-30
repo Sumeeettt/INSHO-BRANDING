@@ -1,48 +1,57 @@
 ---
-import '@fontsource/anton/latin-400.css';
-import { enables, enablesLabel } from '../../data/enables';
+interface Props {
+  items: readonly { name: string; line?: string }[];
+  label: string;
+  labelId: string;
+  embedded?: boolean;
+}
+
+const { items, label, labelId, embedded = false } = Astro.props;
+const Tag = embedded ? 'div' : 'section';
+const Heading = embedded ? 'h3' : 'h2';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
-<section class="enables" aria-labelledby="enables-label">
+<Tag class:list={['enables', { 'enables--embedded': embedded }]} aria-labelledby={labelId} data-active-index="0">
   <div class="pin">
-    <div class="eyebrow">
-      <span class="eb-index" aria-hidden="true"><span class="index-reel">{[...enables, enables[0]].map((_, i) => <span>{pad((i % enables.length) + 1)}</span>)}</span></span>
+    <div class:list={['eyebrow', { 'visually-hidden': embedded }]}>
+      <span class="eb-index" aria-hidden="true"><span class="index-reel">{[...items, items[0]].map((_, i) => <span>{pad((i % items.length) + 1)}</span>)}</span></span>
       <span class="eb-rule" aria-hidden="true"></span>
-      <h2 id="enables-label" class="eb-label">{enablesLabel}</h2>
+      <Heading id={labelId} class="eb-label">{label}</Heading>
     </div>
 
     <ul class="visually-hidden">
-      {enables.map((e) => <li>{e.name}: {e.line}</li>)}
+      {items.map((e) => <li>{e.name}{e.line && `: ${e.line}`}</li>)}
     </ul>
 
     <div class="drum" aria-hidden="true">
       <div class="axis">
-        {enables.map((e, i) => <div class="row" data-index={i}>{e.name}</div>)}
+        {items.map((e, i) => <div class="row" data-index={i}>{e.name}</div>)}
       </div>
     </div>
 
     <div class="steps">
-      <button type="button" class="arrow" data-step="-1" aria-label="Previous service">
+      <button type="button" class="arrow glass-icon" data-step="-1" aria-label="Previous service">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.5 12 8.5l6 6" /></svg>
       </button>
-      <button type="button" class="arrow" data-step="1" aria-label="Next service">
+      <button type="button" class="arrow glass-icon glass-icon--deep" data-step="1" aria-label="Next service">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg>
       </button>
     </div>
 
+    <p class="visually-hidden" aria-live="polite" data-drum-status></p>
     <div class="bar">
-      <div class="lines" aria-hidden="true">
-        {enables.map((e) => <p class="line">{e.line}</p>)}
-      </div>
+      {items.some(item => item.line) && <div class="lines" aria-hidden="true">
+        {items.map((e) => <p class="line">{e.line}</p>)}
+      </div>}
       <div class="controls">
         <nav class="ticks" aria-label="Jump to a service">
-          {enables.map((e) => <button type="button" class="tick" aria-label={e.name}><i></i></button>)}
+          {items.map((e) => <button type="button" class="tick" aria-label={e.name}><i></i></button>)}
         </nav>
       </div>
     </div>
   </div>
-</section>
+</Tag>
 
 <style>
   .enables {
@@ -55,6 +64,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     background: var(--color-white);
     color: var(--ink);
   }
+  .enables:not(.enables--embedded) {
+    background: linear-gradient(var(--color-white) 68%, var(--color-footer-start));
+  }
   .pin {
     position: relative;
     height: 100%;
@@ -63,6 +75,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     padding: clamp(64px, 11vh, 120px) clamp(20px, 4vw, 56px) clamp(28px, 5vh, 48px);
     overflow: hidden;
   }
+  .enables:not(.enables--embedded) .pin { padding-inline: var(--header-inset); }
 
   .eyebrow {
     justify-self: center;
@@ -108,11 +121,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     position: absolute;
     left: 50%;
     top: 50%;
-    font-family: var(--font-display);
+    font-family: var(--font);
     font-size: 100px;
-    font-weight: 400;
+    font-weight: 300;
     line-height: 0.92;
-    text-transform: uppercase;
+    letter-spacing: -0.045em;
     white-space: nowrap;
     color: var(--ink);
     backface-visibility: hidden;
@@ -147,14 +160,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     width: max(48px, calc(68 * var(--u)));
     aspect-ratio: 1;
     padding: 0;
-    border: 1px solid var(--ink);
-    border-radius: 50%;
-    background: var(--color-white);
-    color: var(--ink);
     cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
-  .arrow[data-step='1'] { background: var(--ink); color: var(--color-white); }
   .arrow svg {
     width: 42%;
     fill: none;
@@ -162,10 +169,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     stroke-width: 1.6;
     transition: transform 0.4s var(--ease-out);
   }
-  .arrow:hover { background: var(--ink); color: var(--color-white); }
   .arrow[data-step='-1']:hover svg { transform: translateY(-2px); }
   .arrow[data-step='1']:hover svg { transform: translateY(2px); }
-  .arrow:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
   .ticks { display: flex; gap: 6px; }
   .tick {
     position: relative;
@@ -197,6 +202,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     width: min(60ch, 100%);
     text-align: center;
   }
+  .enables:not(.enables--embedded) .lines { width: min(100%, 1400px); margin-inline: 0; }
   .line {
     grid-area: 1 / 1;
     align-self: end;
@@ -204,20 +210,35 @@ const pad = (n: number) => String(n).padStart(2, '0');
     text-wrap: balance;
     font-size: max(1rem, calc(22 * var(--u)));
     line-height: 1.45;
-    letter-spacing: 0.03em;
+    font-weight: 200;
     color: rgb(var(--ink-rgb) / 0.82);
     will-change: transform, opacity;
   }
   .line:not(:first-child) { visibility: hidden; opacity: 0; }
 
+  .enables--embedded {
+    height: clamp(17rem, 51svh, 28rem);
+    min-height: 0;
+  }
+  .enables--embedded .pin {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    padding: 0.5rem 0;
+  }
+  .enables--embedded .steps {
+    position: static;
+    translate: none;
+    grid-auto-flow: column;
+    justify-content: center;
+  }
+  .enables--embedded .arrow { width: 44px; }
+  .enables--embedded .ticks { gap: 4px; }
+  .enables--embedded .tick { width: clamp(10px, 1.2vw, 18px); }
+
 </style>
 
 <script>
   import { gsap } from 'gsap';
-  import { enables } from '../../data/enables';
-
-  const root = document.querySelector<HTMLElement>('.enables');
-  if (root) initEnables(root);
+  for (const root of document.querySelectorAll<HTMLElement>('.enables')) initEnables(root);
 
   function initEnables(root: HTMLElement) {
     const VISIBLE = 2;
@@ -226,7 +247,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const SMOOTH = 7;
     const FADE = [1, 0.58, 0.26, 0];
 
-    const N = enables.length;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const $ = <T extends Element = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
     const drum = root.querySelector<HTMLElement>('.drum')!;
@@ -234,6 +254,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const eyebrow = root.querySelector<HTMLElement>('.eyebrow')!;
     const reel = root.querySelector<HTMLElement>('.index-reel')!;
     const rows = $('.row');
+    const N = rows.length;
+    const status = root.querySelector<HTMLElement>('[data-drum-status]')!;
+    const embedded = root.classList.contains('enables--embedded');
     const lines = $('.line');
     const ticks = $<HTMLButtonElement>('.tick');
     const fills = ticks.map((t) => t.firstElementChild as HTMLElement);
@@ -254,14 +277,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
       rows.forEach((r) => (r.style.fontSize = '100px'));
       const raw = rows.map((r) => r.offsetWidth);
       const sorted = [...raw].sort((a, b) => a - b);
-      const fitW = drum.clientWidth < 720 ? sorted[Math.floor(N * 0.6)] : sorted[N - 1];
+      const fitW = embedded || drum.clientWidth < 720 ? sorted[Math.floor(N * 0.6)] : sorted[N - 1];
       const byWidth = ((drum.clientWidth * 0.8) / fitW) * 100;
       const byHeight = drum.clientHeight / ((VISIBLE * 2 + 1) * PITCH + 0.9);
-      const base = Math.max(28, Math.min(172, byWidth, byHeight));
+      const base = Math.max(embedded ? 18 : 28, Math.min(embedded ? 34 : 172, byWidth, byHeight));
       pitch = base * PITCH;
       const avail = drum.clientWidth * 0.94;
-      squeeze = raw.map((w) => Math.min(1, avail / ((w * base) / 100)));
-      rows.forEach((r) => (r.style.fontSize = `${base}px`));
+      const fit = raw.map((w) => Math.min(1, avail / ((w * base) / 100)));
+      squeeze = embedded ? fit.map(() => 1) : fit;
+      rows.forEach((row, i) => {
+        row.style.fontSize = `${embedded ? base * fit[i] : base}px`;
+      });
     }
 
     function readScroll() {
@@ -276,10 +302,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     let target = 0;
     function go(i: number) {
       target += ringDist(i - mod(target));
+      status.textContent = rows[i].textContent;
       wake();
     }
     function step(dir: number) {
       target = Math.round(target) + dir;
+      status.textContent = rows[mod(target)].textContent;
       wake();
     }
 
@@ -287,9 +315,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     let enter = 0;
     let exit = 0;
     function render() {
-      const tilt = reduced ? 0 : (1 - easeOut(enter)) * 55 - exit * 40;
+      const tilt = reduced || embedded ? 0 : (1 - easeOut(enter)) * 55 - exit * 40;
       axis.style.transform = `rotateX(${tilt.toFixed(2)}deg)`;
-      axis.style.opacity = (clamp(enter * 1.6) * (1 - exit)).toFixed(3);
+      axis.style.opacity = embedded ? '1' : (clamp(enter * 1.6) * (1 - exit)).toFixed(3);
 
       rows.forEach((el, i) => {
         const d = ringDist(i - pos);
@@ -299,9 +327,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
         el.style.visibility = vis > 0 ? 'visible' : 'hidden';
       });
 
-      const e = easeOut(enter * 1.6);
-      eyebrow.style.opacity = (e * (1 - exit)).toFixed(3);
-      eyebrow.style.transform = `translateY(${((1 - e) * 12).toFixed(1)}px)`;
+      if (!embedded) {
+        const e = easeOut(enter * 1.6);
+        eyebrow.style.opacity = (e * (1 - exit)).toFixed(3);
+        eyebrow.style.transform = `translateY(${((1 - e) * 12).toFixed(1)}px)`;
+      }
 
       const at = mod(pos);
       reel.style.transform = `translateY(${(-at * 1.2).toFixed(4)}em)`;
@@ -315,6 +345,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
         p.style.transform = `translateY(${(d * 18).toFixed(1)}px)`;
         p.style.visibility = o > 0 ? 'visible' : 'hidden';
       });
+
+      const activeIndex = mod(Math.round(pos));
+      ticks.forEach((button, i) => button.setAttribute('aria-current', String(i === activeIndex)));
+      if (root.dataset.activeIndex !== String(activeIndex)) {
+        root.dataset.activeIndex = String(activeIndex);
+        status.textContent = rows[activeIndex].textContent;
+        root.dispatchEvent(new CustomEvent('servicechange', {
+          bubbles: true,
+          detail: { index: activeIndex, name: rows[activeIndex].textContent },
+        }));
+      }
     }
 
     let near = false;
@@ -364,8 +405,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
       render();
       root.classList.add('is-ready');
     };
+    const { fontFamily, fontWeight } = getComputedStyle(rows[0]);
     document.fonts
-      .load('100px Anton')
+      .load(`${fontWeight} 100px ${fontFamily}`)
       .catch(() => undefined)
       .then(settle);
     let resizeTimer = 0;

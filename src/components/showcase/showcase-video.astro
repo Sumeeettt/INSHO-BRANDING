@@ -1,0 +1,218 @@
+---
+interface Props {
+  category: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+const { category, width, height, alt } = Astro.props;
+const root = `/images/showcase/${category}`;
+const cover = `${root}/category.webp`;
+---
+<div class="showcase-art showcase-video" data-motion-visual data-showcase-video
+  style={`--media-ratio: ${width} / ${height};`}>
+  <img class="showcase-video-cover" src={cover} {alt} width="1672" height="941" loading="lazy" decoding="async" />
+  <video muted playsinline loop preload="none" data-src={`${root}/video.mp4`} aria-hidden="true"></video>
+  <slot />
+  <button class="showcase-play glass-icon glass-icon--deep" type="button"
+    aria-label={`Play ${category.replaceAll('-', ' ')} video`}>
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path d="M5 2.5v11l8-5.5z" fill="currentColor" />
+    </svg>
+  </button>
+  <button class="showcase-back glass-icon glass-icon--deep" type="button">
+    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M16 10H4m0 0 5-5m-5 5 5 5" />
+    </svg>
+    Back
+  </button>
+  <button class="showcase-sound glass-icon glass-icon--deep" type="button" aria-label="Turn video sound on" title="Turn video sound on" data-muted="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+      stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9h4l5-4v14l-5-4H4z" />
+      <path class="sound-muted" d="m17 10 4 4m0-4-4 4" />
+      <path class="sound-audible" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" />
+    </svg>
+  </button>
+</div>
+
+<style>
+  .showcase-video { position: relative; isolation: isolate; overflow: hidden; background: var(--color-white); }
+  .showcase-video .showcase-video-cover {
+    width: 100%;
+    aspect-ratio: var(--media-ratio);
+    object-fit: cover;
+  }
+  .showcase-video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+  .showcase-video.has-video-frame video {
+    opacity: 1;
+    transition: opacity 180ms ease-out;
+  }
+  .showcase-sound, .showcase-back {
+    position: absolute;
+    z-index: 2;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
+  }
+  .showcase-play {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    --glass-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+  }
+  .showcase-play svg { width: 12px; height: 12px; }
+  .showcase-video.has-video-frame .showcase-play { display: none; }
+  .showcase-sound {
+    display: none;
+    right: clamp(1.25rem, 5vw, 5rem);
+    bottom: clamp(0.75rem, 2vw, 2rem);
+    width: 44px;
+    height: 44px;
+  }
+  .showcase-back {
+    display: none;
+    left: max(clamp(1.25rem, 3vw, 3rem), env(safe-area-inset-left));
+    bottom: max(clamp(0.75rem, 2vw, 2rem), env(safe-area-inset-bottom));
+    min-height: 44px;
+    gap: 0.45rem;
+    padding-inline: 0.85rem 1rem;
+    --glass-radius: 2rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+  }
+  :global(.showcase-video-expanded) .showcase-back { display: inline-flex; align-items: center; }
+  .showcase-video.has-video-frame .showcase-sound { display: grid; }
+  .showcase-sound[data-muted="true"] .sound-audible,
+  .showcase-sound[data-muted="false"] .sound-muted { display: none; }
+  :is(.showcase-play, .showcase-sound, .showcase-back):focus-visible { outline: 2px solid white; outline-offset: 3px; }
+</style>
+
+<script>
+  import { holdScroll } from '../../lib/smooth-scroll';
+
+  const videos = document.querySelectorAll<HTMLVideoElement>('[data-showcase-video] video');
+  let activeVideo: HTMLVideoElement | null = null;
+  let failed = false;
+
+  function canPlay(video: HTMLVideoElement) {
+    return video === activeVideo && !failed && !document.hidden;
+  }
+
+  function restoreImage(video: HTMLVideoElement) {
+    video.pause();
+    video.parentElement?.classList.remove('has-video-frame');
+    const section = video.closest('section');
+    if (section?.classList.contains('showcase-video-expanded')) {
+      section.classList.remove('showcase-video-expanded');
+      holdScroll(false);
+    }
+    if (video.hasAttribute('src')) {
+      video.removeAttribute('src');
+      video.load();
+    }
+  }
+
+  function showFailure(video: HTMLVideoElement) {
+    if (video !== activeVideo) return;
+    failed = true;
+    restoreImage(video);
+  }
+
+  function updatePlayback() {
+    const video = activeVideo;
+    if (!video) return;
+    if (!canPlay(video)) {
+      video.pause();
+      return;
+    }
+    if (!video.paused) return;
+    if (!video.hasAttribute('src')) video.src = video.dataset.src!;
+    void video.play().catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      if (canPlay(video)) showFailure(video);
+    });
+  }
+
+  function selectVideo(selectedVideo: HTMLVideoElement | null) {
+    if (activeVideo && activeVideo !== selectedVideo) restoreImage(activeVideo);
+    if (selectedVideo && (activeVideo !== selectedVideo || failed)) selectedVideo.muted = true;
+    activeVideo = selectedVideo;
+    failed = false;
+    updatePlayback();
+  }
+
+  for (const video of videos) {
+    const wrapper = video.parentElement!;
+    const back = wrapper.querySelector<HTMLButtonElement>('.showcase-back')!;
+    const sound = wrapper.querySelector<HTMLButtonElement>('.showcase-sound')!;
+    const section = wrapper.closest('section');
+    const play = wrapper.querySelector<HTMLButtonElement>('.showcase-play')!;
+    play.addEventListener('click', () => selectVideo(video));
+    back.addEventListener('click', () => {
+      if (video !== activeVideo || !section) return;
+      selectVideo(null);
+      section.scrollIntoView({ block: 'start', behavior: 'instant' });
+      play.focus({ preventScroll: true });
+    });
+    sound.addEventListener('click', () => {
+      if (video === activeVideo) video.muted = !video.muted;
+    });
+    video.addEventListener('volumechange', () => {
+      const label = video.muted ? 'Turn video sound on' : 'Mute video';
+      sound.dataset.muted = String(video.muted);
+      sound.setAttribute('aria-label', label);
+      sound.title = label;
+    });
+    video.addEventListener('playing', () => {
+      const reveal = () => {
+        if (!canPlay(video) || video.paused) return;
+        wrapper.classList.add('has-video-frame');
+        if (section && !section.classList.contains('showcase-video-expanded')) {
+          section.classList.add('showcase-video-expanded');
+          section.scrollIntoView({ block: 'start', behavior: 'instant' });
+          holdScroll(true);
+          back.focus({ preventScroll: true });
+        }
+      };
+      if (typeof video.requestVideoFrameCallback === 'function') video.requestVideoFrameCallback(reveal);
+      else requestAnimationFrame(reveal);
+    });
+    video.addEventListener('error', () => {
+      if (video.error) showFailure(video);
+    });
+  }
+
+  document.addEventListener('keydown', event => {
+    const expanded = activeVideo?.closest('.showcase-video-expanded');
+    if (!expanded) return;
+    const back = expanded.querySelector<HTMLButtonElement>('.showcase-back')!;
+    const sound = expanded.querySelector<HTMLButtonElement>('.showcase-sound')!;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      back.click();
+    } else if (event.key === 'Tab') {
+      event.preventDefault();
+      (document.activeElement === back ? sound : back).focus({ preventScroll: true });
+    }
+  });
+
+  document.addEventListener('visibilitychange', updatePlayback);
+</script>

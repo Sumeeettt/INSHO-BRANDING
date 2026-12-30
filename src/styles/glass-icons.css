@@ -1,0 +1,43 @@
+.glass-icon {
+  --glass-rim: rgb(126 167 204 / 0.66);
+  --glass-highlight: rgb(255 255 255 / 0.92);
+  --glass-fill: rgb(226 240 251 / 0.84);
+  --glass-edge: rgb(147 193 229 / 0.54);
+  --glass-ink: var(--color-deep);
+  border: 1px solid var(--glass-rim);
+  border-radius: var(--glass-radius, 0.72rem);
+  background: linear-gradient(150deg, var(--glass-highlight), var(--glass-fill) 52%, var(--glass-edge));
+  color: var(--glass-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.52), 0 3px 9px rgb(11 32 59 / 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.glass-icon--deep {
+  --glass-rim: rgb(201 224 249 / 0.61);
+  --glass-highlight: rgb(36 72 109 / 0.82);
+  --glass-fill: rgb(11 32 59 / 0.83);
+  --glass-edge: rgb(28 66 109 / 0.8);
+  --glass-ink: var(--color-white);
+}
+
+button.glass-icon,
+.glass-icon-trigger .glass-icon {
+  transition: box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  button.glass-icon:hover,
+  .glass-icon-trigger:hover .glass-icon {
+    border-color: var(--color-cyan);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.75), 0 4px 14px rgb(25 91 145 / 0.28);
+  }
+}
+
+button.glass-icon:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.glass-icon, .glass-icon-trigger .glass-icon { transition: none; }
+}

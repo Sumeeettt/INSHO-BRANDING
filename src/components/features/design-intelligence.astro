@@ -1,0 +1,20 @@
+---
+import CodropsScene from '../codrops/slideshow-animations';
+---
+<section id="design-intelligence" aria-labelledby="feature-direction" data-motion-section>
+  <header class="feature-heading">
+    <p class="feature-label">Design Intelligence</p>
+    <h2 id="feature-direction" data-motion-heading>From reference to direction.</h2>
+  </header>
+  <div class="design-slideshow">
+    <CodropsScene />
+  </div>
+</section>
+
+<style>
+  .design-slideshow {
+    width: min(calc(100% - 2 * var(--feature-inset)), 54rem);
+    height: clamp(18rem, 47vw, 37rem);
+    margin-inline: auto;
+  }
+</style>

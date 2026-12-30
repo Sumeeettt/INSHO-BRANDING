@@ -1,13 +1,13 @@
 export const venueScene = {
   title: {
-    lead: ['Events don’t fail because', 'people lack ideas.'],
-    turn: ['They fail when good ideas', 'get lost between people.'],
+    lead: ['Don’t just plan your events;'],
+    turn: ['design with intelligence.'],
   },
   image: {
-    src: '/images/home/reality/venue-1920.webp',
-    srcset: '/images/home/reality/venue-960.webp 960w, /images/home/reality/venue-1920.webp 1920w',
-    width: 1920,
-    height: 1080,
-    alt: 'A white, sculpted ballroom: draped ceiling, chandelier, a floral arch over the stage and round dining tables fading into line drawing.',
+    src: '/images/home/reality/gala-salon.jpg',
+    srcset: '/images/home/reality/gala-salon-960.jpg 960w, /images/home/reality/gala-salon.jpg 1774w',
+    width: 1774,
+    height: 887,
+    alt: 'An architectural sketch blending into a finished gala venue with curved ceiling lights, lounge seating, and a pale-blue stage.',
   },
 };

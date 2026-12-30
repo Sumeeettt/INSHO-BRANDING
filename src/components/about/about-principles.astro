@@ -1,12 +1,10 @@
 ---
 import { aboutPrinciples, principlesImage } from '../../data/about';
 
-const total = String(aboutPrinciples.length).padStart(2, '0');
 ---
 <section class="about-principles" id="principles" aria-label="Principles">
   {aboutPrinciples.map((p, i) => (
     <article class="principle" aria-labelledby={`about-principle-${i + 1}`}>
-      <p class="number">{String(i + 1).padStart(2, '0')} / {total}</p>
       <h2 id={`about-principle-${i + 1}`}>{p.title}</h2>
       <p class="text">{p.text}</p>
       <p class="line">{p.line}</p>
@@ -43,7 +41,7 @@ const total = String(aboutPrinciples.length).padStart(2, '0');
     grid-column: 3; grid-row: 1 / 4;
     align-self: center;
     display: flex; justify-content: center;
-    padding-right: var(--gutter);
+    padding-inline-end: var(--about-inset);
   }
   .hand {
     width: min(100%, calc(var(--about-image-height) * var(--ratio)));
@@ -64,34 +62,35 @@ const total = String(aboutPrinciples.length).padStart(2, '0');
     justify-self: end;
     display: flex; flex-direction: column; gap: var(--space-3);
     width: 100%;
-    max-width: calc(var(--measure) + var(--gutter));
-    padding-left: var(--gutter);
+    max-width: calc(var(--measure) + var(--about-inset));
+    padding-inline-start: var(--about-inset);
   }
   .principle > * { margin: 0; }
-  .number {
-    display: flex; align-items: center; gap: var(--space-2);
-    font-size: 0.75rem; letter-spacing: var(--tracking-caps); text-transform: uppercase;
-    color: var(--color-text-faint);
-  }
-  .number::before { content: ''; width: 2.5rem; height: 1px; background: var(--color-script-blue); }
   h2 {
     font-weight: 300;
-    font-size: clamp(1.5rem, 2.3vw, 2.4rem);
-    line-height: 1.3;
-    letter-spacing: var(--tracking-title);
-    text-transform: uppercase;
+    font-size: var(--about-heading-size);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
   .text {
-    font-size: clamp(1rem, 1.15vw, 1.2rem); line-height: 1.7;
-    color: var(--color-text-soft);
+    font-size: var(--about-copy-size);
+    font-weight: 300;
+    line-height: 1.45;
   }
   .line {
     padding-top: var(--space-2);
     border-top: 1px solid rgb(var(--color-deep-rgb) / 0.12);
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: clamp(1.1rem, 1.4vw, 1.4rem); line-height: 1.5;
+    font-size: var(--about-copy-size);
+    font-weight: 200;
+    line-height: 1.45;
+  }
+  @media (max-width: 48rem) {
+    .about-principles { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding-inline: var(--about-inset); }
+    .media, .principle { grid-column: 1; grid-row: auto; padding-inline: 0; }
+    .principle { justify-self: start; }
+    .thread { display: none; }
   }
 </style>
 

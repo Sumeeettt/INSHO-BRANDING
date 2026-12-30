@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import Hero from '../components/services/services-hero.astro';
+import Navigation from '../components/services/services-navigation.astro';
+import Studio from '../components/services/design-studio.astro';
+import Print from '../components/services/premium-print-invites.astro';
+import Intelligence from '../components/services/design-intelligence.astro';
+import Production from '../components/services/design-to-production.astro';
+import Close from '../components/services/services-close.astro';
+import '../styles/services.css';
+---
+<BaseLayout
+  title="Services | Event Design & Print Studio"
+  description="Explore Insho's event design studio, creative direction, visualization, premium invitations, design documentation and event intelligence services."
+>
+  <link slot="head" rel="canonical" href="https://insho-branding.pages.dev/services/" />
+  <div class="services">
+    <Hero />
+    <Navigation />
+    <Studio />
+    <Print />
+    <Intelligence />
+    <Production />
+    <Close />
+  </div>
+</BaseLayout>

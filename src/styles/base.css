@@ -2,6 +2,15 @@
 html { -webkit-text-size-adjust: 100%; scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
 body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font); line-height: 1.6; }
+:where(h1, h2) {
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(min(3.15rem, 10.5vw), 6.4vw, 8rem);
+  overflow-wrap: anywhere;
+}
 button, input, select, textarea { font: inherit; }
 img, video, canvas { display: block; max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) {
